@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ui-900 text-gray-300 font-sans overflow-hidden select-none;
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+  }
+}
+
+/* Custom Scrollbar for panels */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-ui-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-ui-700 rounded-full border-2 border-solid border-ui-900;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-ui-600;
+}
+
+/* Checkerboard for canvas transparency */
+.checkerboard {
+  background-image: 
+    linear-gradient(45deg, #2a2a2a 25%, transparent 25%), 
+    linear-gradient(-45deg, #2a2a2a 25%, transparent 25%), 
+    linear-gradient(45deg, transparent 75%, #2a2a2a 75%), 
+    linear-gradient(-45deg, transparent 75%, #2a2a2a 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  background-color: #333;
+}
+
+@keyframes selection-ants-forward {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+@keyframes selection-ants-backward {
+  from {
+    stroke-dashoffset: 12;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.selection-ants-front {
+  animation: selection-ants-forward 0.9s linear infinite;
+}
+
+.selection-ants-back {
+  animation: selection-ants-backward 0.9s linear infinite;
+}

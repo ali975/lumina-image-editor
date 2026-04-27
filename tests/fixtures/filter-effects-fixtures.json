@@ -1,0 +1,230 @@
+[
+  {
+    "id": "levels-contrast-warm",
+    "adjustment": "levels",
+    "opacity": 100,
+    "strength": 100,
+    "settings": {
+      "brightness": 8,
+      "contrast": 18,
+      "saturation": 0,
+      "hue": 0,
+      "vibrance": 0,
+      "levels": {
+        "inputBlack": 12,
+        "gamma": 0.92,
+        "inputWhite": 242
+      },
+      "lutPreset": "warm"
+    },
+    "inputPixels": [
+      24,
+      48,
+      96,
+      255,
+      96,
+      128,
+      160,
+      220,
+      180,
+      120,
+      64,
+      192,
+      238,
+      220,
+      180,
+      255
+    ],
+    "expected": {
+      "id": "levels-contrast-warm",
+      "adjustment": "levels",
+      "outputPixels": [
+        24,
+        46,
+        94,
+        255,
+        114,
+        151,
+        180,
+        220,
+        228,
+        140,
+        52,
+        192,
+        255,
+        255,
+        208,
+        255
+      ],
+      "tolerance": {
+        "maxChannelDelta": 0,
+        "maxMeanChannelDelta": 0,
+        "comparedChannels": [
+          "r",
+          "g",
+          "b",
+          "a"
+        ],
+        "colorSpace": "composited-srgb-rgba",
+        "reason": "Current CPU-canvas adjustment fixtures use deterministic integer RGBA math."
+      },
+      "channelStats": {
+        "min": 24,
+        "max": 255,
+        "mean": 166.8125
+      }
+    }
+  },
+  {
+    "id": "hue-saturation-teal-orange",
+    "adjustment": "hue-saturation",
+    "opacity": 85,
+    "strength": 90,
+    "settings": {
+      "brightness": 0,
+      "contrast": 0,
+      "saturation": 28,
+      "hue": 18,
+      "vibrance": 12,
+      "levels": {
+        "inputBlack": 0,
+        "gamma": 1,
+        "inputWhite": 255
+      },
+      "lutPreset": "teal-orange"
+    },
+    "inputPixels": [
+      24,
+      48,
+      96,
+      255,
+      96,
+      128,
+      160,
+      220,
+      180,
+      120,
+      64,
+      192,
+      238,
+      220,
+      180,
+      255
+    ],
+    "expected": {
+      "id": "hue-saturation-teal-orange",
+      "adjustment": "hue-saturation",
+      "outputPixels": [
+        22,
+        20,
+        106,
+        255,
+        86,
+        124,
+        170,
+        220,
+        197,
+        171,
+        47,
+        192,
+        246,
+        228,
+        172,
+        255
+      ],
+      "tolerance": {
+        "maxChannelDelta": 0,
+        "maxMeanChannelDelta": 0,
+        "comparedChannels": [
+          "r",
+          "g",
+          "b",
+          "a"
+        ],
+        "colorSpace": "composited-srgb-rgba",
+        "reason": "Current CPU-canvas adjustment fixtures use deterministic integer RGBA math."
+      },
+      "channelStats": {
+        "min": 20,
+        "max": 255,
+        "mean": 156.9375
+      }
+    }
+  },
+  {
+    "id": "vibrance-mono-partial",
+    "adjustment": "vibrance",
+    "opacity": 70,
+    "strength": 65,
+    "settings": {
+      "brightness": -6,
+      "contrast": 10,
+      "saturation": -18,
+      "hue": 0,
+      "vibrance": 35,
+      "levels": {
+        "inputBlack": 0,
+        "gamma": 1,
+        "inputWhite": 255
+      },
+      "lutPreset": "mono"
+    },
+    "inputPixels": [
+      24,
+      48,
+      96,
+      255,
+      96,
+      128,
+      160,
+      220,
+      180,
+      120,
+      64,
+      192,
+      238,
+      220,
+      180,
+      255
+    ],
+    "expected": {
+      "id": "vibrance-mono-partial",
+      "adjustment": "vibrance",
+      "outputPixels": [
+        34,
+        47,
+        73,
+        255,
+        107,
+        125,
+        142,
+        220,
+        150,
+        117,
+        87,
+        192,
+        225,
+        215,
+        193,
+        255
+      ],
+      "tolerance": {
+        "maxChannelDelta": 0,
+        "maxMeanChannelDelta": 0,
+        "comparedChannels": [
+          "r",
+          "g",
+          "b",
+          "a"
+        ],
+        "colorSpace": "composited-srgb-rgba",
+        "reason": "Current CPU-canvas adjustment fixtures use deterministic integer RGBA math."
+      },
+      "channelStats": {
+        "min": 34,
+        "max": 255,
+        "mean": 152.3125
+      }
+    }
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "default-system-font",
+    "family": "Inter",
+    "expected": {
+      "family": {
+        "requestedFamily": "Inter",
+        "fontFamily": "Inter",
+        "cssFontFamily": "\"Inter\", \"Segoe UI\", \"Arial\", sans-serif",
+        "source": "system-or-local",
+        "licenseStatus": "user-or-system-provided",
+        "warnings": []
+      },
+      "canvasFont": "400 48px \"Inter\", \"Segoe UI\", \"Arial\", sans-serif"
+    }
+  },
+  {
+    "id": "unsafe-network-font-syntax",
+    "family": "url(https://example.invalid/font.woff2)",
+    "expected": {
+      "family": {
+        "requestedFamily": "url(https://example.invalid/font.woff2)",
+        "fontFamily": "Inter",
+        "cssFontFamily": "\"Inter\", \"Segoe UI\", \"Arial\", sans-serif",
+        "source": "substituted-default",
+        "licenseStatus": "user-or-system-provided",
+        "warnings": [
+          "Font family contained unsupported font-loading syntax; substituted the default local/system fallback."
+        ]
+      },
+      "canvasFont": "400 48px \"Inter\", \"Segoe UI\", \"Arial\", sans-serif"
+    }
+  },
+  {
+    "id": "editable-text-layer-contract",
+    "layer": {
+      "kind": "text",
+      "fontFamily": "Segoe UI",
+      "fontSize": 28
+    },
+    "expected": {
+      "editability": "editable-text-layer",
+      "rasterizeBehavior": "explicit-conversion-required",
+      "psdTextImport": "metadata-only-no-native-editable-text",
+      "fontResolution": {
+        "requestedFamily": "Segoe UI",
+        "fontFamily": "Segoe UI",
+        "cssFontFamily": "\"Segoe UI\", \"Inter\", \"Arial\", sans-serif",
+        "source": "system-or-local",
+        "licenseStatus": "user-or-system-provided",
+        "warnings": []
+      }
+    }
+  },
+  {
+    "id": "high-dpi-text-rasterization-plan",
+    "rasterize": {
+      "text": "Headline\nSubhead",
+      "fontFamily": "Inter",
+      "fontSize": 32,
+      "leading": 1.25,
+      "textMode": "box",
+      "transform": {
+        "width": 240,
+        "height": 96
+      },
+      "devicePixelRatio": 2
+    },
+    "expected": {
+      "cssWidth": 240,
+      "cssHeight": 96,
+      "pixelWidth": 480,
+      "pixelHeight": 192,
+      "devicePixelRatio": 2,
+      "lineHeight": 40,
+      "lines": [
+        "Headline",
+        "Subhead"
+      ],
+      "font": {
+        "requestedFamily": "Inter",
+        "fontFamily": "Inter",
+        "cssFontFamily": "\"Inter\", \"Segoe UI\", \"Arial\", sans-serif",
+        "source": "system-or-local",
+        "licenseStatus": "user-or-system-provided",
+        "warnings": [],
+        "fontSize": 32,
+        "cssFont": "400 32px \"Inter\", \"Segoe UI\", \"Arial\", sans-serif"
+      },
+      "withinPixelBudget": true
+    }
+  },
+  {
+    "id": "pen-path-cubic-commit-contract",
+    "path": {
+      "closed": true,
+      "points": [
+        {
+          "x": 20,
+          "y": 30,
+          "handleOut": {
+            "x": 48,
+            "y": 12
+          }
+        },
+        {
+          "x": 120,
+          "y": 44,
+          "handleIn": {
+            "x": 92,
+            "y": 18
+          },
+          "handleOut": {
+            "x": 152,
+            "y": 72
+          }
+        },
+        {
+          "x": 96,
+          "y": 140,
+          "handleIn": {
+            "x": 128,
+            "y": 120
+          }
+        }
+      ]
+    },
+    "expected": {
+      "id": "pen-path-cubic-commit-contract",
+      "closed": true,
+      "pointCount": 3,
+      "handleCount": 4,
+      "bounds": {
+        "x": 20,
+        "y": 30,
+        "width": 100,
+        "height": 110
+      },
+      "canCommitAsShapePath": true
+    }
+  }
+]

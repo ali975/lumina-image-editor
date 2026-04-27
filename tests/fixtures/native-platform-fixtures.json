@@ -1,0 +1,87 @@
+[
+  {
+    "id": "windows-native-default",
+    "platform": "windows",
+    "shell": "native",
+    "energyPreference": "default",
+    "batterySaverActive": false,
+    "expected": {
+      "id": "windows-native-default",
+      "platform": "windows",
+      "shell": "native",
+      "osFileDialog": true,
+      "fileAssociations": false,
+      "openWith": false,
+      "nativeMenu": false,
+      "multiWindow": false,
+      "smokeChecklistCount": 6,
+      "unsupportedNativeClaims": [
+        "dragAndDrop",
+        "fileAssociations",
+        "openWith",
+        "nativeMenu",
+        "multiWindow"
+      ],
+      "previewPathPreference": "hybrid-preview",
+      "gpuPreviewAllowed": true
+    }
+  },
+  {
+    "id": "macos-native-battery",
+    "platform": "macos",
+    "shell": "native",
+    "energyPreference": "prefer-battery",
+    "batterySaverActive": true,
+    "expected": {
+      "id": "macos-native-battery",
+      "platform": "macos",
+      "shell": "native",
+      "osFileDialog": true,
+      "fileAssociations": false,
+      "openWith": false,
+      "nativeMenu": false,
+      "multiWindow": false,
+      "smokeChecklistCount": 6,
+      "unsupportedNativeClaims": [
+        "dragAndDrop",
+        "fileAssociations",
+        "openWith",
+        "nativeMenu",
+        "multiWindow"
+      ],
+      "previewPathPreference": "cpu-preview",
+      "gpuPreviewAllowed": false
+    }
+  },
+  {
+    "id": "linux-browser-fallback",
+    "platform": "linux",
+    "shell": "browser",
+    "energyPreference": "default",
+    "batterySaverActive": false,
+    "expected": {
+      "id": "linux-browser-fallback",
+      "platform": "linux",
+      "shell": "browser",
+      "osFileDialog": false,
+      "fileAssociations": false,
+      "openWith": false,
+      "nativeMenu": false,
+      "multiWindow": false,
+      "smokeChecklistCount": 6,
+      "unsupportedNativeClaims": [
+        "osFileDialog",
+        "saveDialog",
+        "externalHttpsOpen",
+        "closeInterception",
+        "dragAndDrop",
+        "fileAssociations",
+        "openWith",
+        "nativeMenu",
+        "multiWindow"
+      ],
+      "previewPathPreference": "hybrid-preview",
+      "gpuPreviewAllowed": true
+    }
+  }
+]

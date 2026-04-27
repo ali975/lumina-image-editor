@@ -1,0 +1,12 @@
+{
+  "generatedAt": "2026-04-17T18:00:43.910Z",
+  "suite": "release-artifact-gate",
+  "requireArtifacts": false,
+  "manifestPresent": false,
+  "releaseReady": false,
+  "reasons": [
+    "Release manifest is missing.",
+    "No packaged release artifacts were discovered in this workspace yet."
+  ],
+  "manualDistributionOnly": "manual-only-until-signed-release-manifest-is-verified"
+}

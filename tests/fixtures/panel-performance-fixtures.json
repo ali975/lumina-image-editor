@@ -1,0 +1,71 @@
+[
+  {
+    "id": "short-layer-list-no-virtualization",
+    "totalRows": 48,
+    "scrollTop": 0,
+    "viewportHeight": 420,
+    "expected": {
+      "id": "short-layer-list-no-virtualization",
+      "virtualWindow": {
+        "enabled": false,
+        "startIndex": 0,
+        "endIndex": 48,
+        "beforeHeight": 0,
+        "afterHeight": 0,
+        "totalHeight": 2016
+      },
+      "policy": {
+        "layerVirtualizationThreshold": 200,
+        "layerRowHeight": 42,
+        "overscanRows": 8,
+        "panelUpdateThrottleMs": 50
+      }
+    }
+  },
+  {
+    "id": "deep-scroll-large-layer-list",
+    "totalRows": 10000,
+    "scrollTop": 148260,
+    "viewportHeight": 720,
+    "expected": {
+      "id": "deep-scroll-large-layer-list",
+      "virtualWindow": {
+        "enabled": true,
+        "startIndex": 3522,
+        "endIndex": 3556,
+        "beforeHeight": 147924,
+        "afterHeight": 270648,
+        "totalHeight": 420000
+      },
+      "policy": {
+        "layerVirtualizationThreshold": 200,
+        "layerRowHeight": 42,
+        "overscanRows": 8,
+        "panelUpdateThrottleMs": 50
+      }
+    }
+  },
+  {
+    "id": "clamped-scroll-start",
+    "totalRows": 2048,
+    "scrollTop": -240,
+    "viewportHeight": 480,
+    "expected": {
+      "id": "clamped-scroll-start",
+      "virtualWindow": {
+        "enabled": true,
+        "startIndex": 0,
+        "endIndex": 20,
+        "beforeHeight": 0,
+        "afterHeight": 85176,
+        "totalHeight": 86016
+      },
+      "policy": {
+        "layerVirtualizationThreshold": 200,
+        "layerRowHeight": 42,
+        "overscanRows": 8,
+        "panelUpdateThrottleMs": 50
+      }
+    }
+  }
+]

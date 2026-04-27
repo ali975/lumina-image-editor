@@ -1,0 +1,228 @@
+[
+  {
+    "id": "compact-photo-single-monitor",
+    "layout": {
+      "presetId": "photo",
+      "panelColumnWidth": 288,
+      "panels": {
+        "color": {
+          "id": "color",
+          "title": "Color",
+          "isOpen": true,
+          "order": 1
+        },
+        "properties": {
+          "id": "properties",
+          "title": "Properties",
+          "isOpen": true,
+          "order": 2
+        },
+        "layers": {
+          "id": "layers",
+          "title": "Layers",
+          "isOpen": true,
+          "order": 3
+        },
+        "history": {
+          "id": "history",
+          "title": "History",
+          "isOpen": true,
+          "order": 4
+        },
+        "trust": {
+          "id": "trust",
+          "title": "Trust",
+          "isOpen": true,
+          "order": 5
+        },
+        "navigator": {
+          "id": "navigator",
+          "title": "Navigator",
+          "isOpen": false,
+          "order": 6
+        }
+      }
+    },
+    "viewport": {
+      "width": 640,
+      "height": 720,
+      "devicePixelRatio": 2,
+      "monitorCount": 1
+    },
+    "expected": {
+      "id": "compact-photo-single-monitor",
+      "presetId": "photo",
+      "mode": "compact",
+      "panelColumnWidth": 240,
+      "panelOrder": [
+        "color",
+        "properties",
+        "layers",
+        "history",
+        "trust",
+        "navigator"
+      ],
+      "openPanels": [
+        "color",
+        "properties",
+        "layers",
+        "history",
+        "trust"
+      ],
+      "validation": {
+        "passed": true,
+        "failures": []
+      }
+    }
+  },
+  {
+    "id": "wide-ui-dual-monitor",
+    "layout": {
+      "presetId": "ui",
+      "panelColumnWidth": 320,
+      "panels": {
+        "color": {
+          "id": "color",
+          "title": "Color",
+          "isOpen": false,
+          "order": 1
+        },
+        "properties": {
+          "id": "properties",
+          "title": "Properties",
+          "isOpen": true,
+          "order": 2
+        },
+        "layers": {
+          "id": "layers",
+          "title": "Layers",
+          "isOpen": true,
+          "order": 3
+        },
+        "history": {
+          "id": "history",
+          "title": "History",
+          "isOpen": true,
+          "order": 4
+        },
+        "trust": {
+          "id": "trust",
+          "title": "Trust",
+          "isOpen": true,
+          "order": 5
+        },
+        "navigator": {
+          "id": "navigator",
+          "title": "Navigator",
+          "isOpen": false,
+          "order": 6
+        }
+      }
+    },
+    "viewport": {
+      "width": 5120,
+      "height": 1440,
+      "devicePixelRatio": 1,
+      "monitorCount": 2
+    },
+    "expected": {
+      "id": "wide-ui-dual-monitor",
+      "presetId": "ui",
+      "mode": "wide",
+      "panelColumnWidth": 320,
+      "panelOrder": [
+        "color",
+        "properties",
+        "layers",
+        "history",
+        "trust",
+        "navigator"
+      ],
+      "openPanels": [
+        "properties",
+        "layers",
+        "history",
+        "trust"
+      ],
+      "validation": {
+        "passed": true,
+        "failures": []
+      }
+    }
+  },
+  {
+    "id": "reordered-painting-tablet",
+    "layout": {
+      "presetId": "painting",
+      "panelColumnWidth": 304,
+      "panels": {
+        "layers": {
+          "id": "layers",
+          "title": "Layers",
+          "isOpen": true,
+          "order": 1
+        },
+        "color": {
+          "id": "color",
+          "title": "Color",
+          "isOpen": true,
+          "order": 2
+        },
+        "properties": {
+          "id": "properties",
+          "title": "Properties",
+          "isOpen": false,
+          "order": 3
+        },
+        "history": {
+          "id": "history",
+          "title": "History",
+          "isOpen": true,
+          "order": 4
+        },
+        "trust": {
+          "id": "trust",
+          "title": "Trust",
+          "isOpen": true,
+          "order": 5
+        },
+        "navigator": {
+          "id": "navigator",
+          "title": "Navigator",
+          "isOpen": false,
+          "order": 6
+        }
+      }
+    },
+    "viewport": {
+      "width": 1366,
+      "height": 1024,
+      "devicePixelRatio": 1.5,
+      "monitorCount": 1
+    },
+    "expected": {
+      "id": "reordered-painting-tablet",
+      "presetId": "painting",
+      "mode": "standard",
+      "panelColumnWidth": 304,
+      "panelOrder": [
+        "layers",
+        "color",
+        "properties",
+        "history",
+        "trust",
+        "navigator"
+      ],
+      "openPanels": [
+        "layers",
+        "color",
+        "history",
+        "trust"
+      ],
+      "validation": {
+        "passed": true,
+        "failures": []
+      }
+    }
+  }
+]

@@ -1,0 +1,35 @@
+name: Lumina CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  minimum-ci:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci
+      - run: npm run ci:minimum
+      - run: npm run release:gate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: minimum-ci-report
+          path: artifacts/ci/minimum-ci-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: supply-chain-report
+          path: artifacts/supply-chain/audit-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: artifacts/sbom/lumina-sbom.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-gate-report
+          path: artifacts/release/release-gate-report.json

@@ -1,0 +1,31 @@
+name: Lumina Nightly Performance
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  nightly-benchmarks:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci
+      - run: npm run benchmark:nightly
+      - run: npm run benchmark:publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nightly-performance-report
+          path: artifacts/benchmarks/nightly-performance-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nightly-performance-publication
+          path: |
+            artifacts/benchmarks/nightly-performance-baseline.json
+            artifacts/benchmarks/nightly-performance-trend.json
+            artifacts/benchmarks/nightly-performance-summary.md

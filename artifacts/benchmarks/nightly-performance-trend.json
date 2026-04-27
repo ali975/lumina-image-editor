@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-04-17T18:01:38.988Z",
+  "suite": "nightly-performance",
+  "baselineGeneratedAt": "2026-04-17T17:40:10.633Z",
+  "regressionCount": 5,
+  "improvedCount": 0,
+  "entries": [
+    {
+      "label": "brush",
+      "baselineDurationMs": 329,
+      "currentDurationMs": 385,
+      "deltaMs": 56,
+      "deltaPercent": 17.02,
+      "status": "regressed"
+    },
+    {
+      "label": "selection",
+      "baselineDurationMs": 334,
+      "currentDurationMs": 389,
+      "deltaMs": 55,
+      "deltaPercent": 16.47,
+      "status": "regressed"
+    },
+    {
+      "label": "file-io",
+      "baselineDurationMs": 367,
+      "currentDurationMs": 450,
+      "deltaMs": 83,
+      "deltaPercent": 22.62,
+      "status": "regressed"
+    },
+    {
+      "label": "transform-sampling",
+      "baselineDurationMs": 319,
+      "currentDurationMs": 438,
+      "deltaMs": 119,
+      "deltaPercent": 37.3,
+      "status": "regressed"
+    },
+    {
+      "label": "panel",
+      "baselineDurationMs": 317,
+      "currentDurationMs": 470,
+      "deltaMs": 153,
+      "deltaPercent": 48.26,
+      "status": "regressed"
+    }
+  ]
+}

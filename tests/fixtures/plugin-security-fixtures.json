@@ -1,0 +1,91 @@
+[
+  {
+    "id": "metadata-only-plugin-still-blocked",
+    "manifest": {
+      "id": "sample.metadata-reader",
+      "name": "Metadata Reader",
+      "version": "1.0.0",
+      "requestedCapabilities": [
+        "document.readMetadata"
+      ],
+      "signature": null
+    },
+    "expected": {
+      "id": "metadata-only-plugin-still-blocked",
+      "runtimeExecution": "disabled",
+      "executionAllowed": false,
+      "schemaErrorCount": 0,
+      "deniedCapabilities": [
+        "document.readMetadata"
+      ],
+      "unknownCapabilities": [],
+      "signatureTrusted": false,
+      "auditType": "plugin.deny",
+      "threatCount": 6,
+      "trustedPublisherCount": 0
+    }
+  },
+  {
+    "id": "network-and-file-plugin-denied",
+    "manifest": {
+      "id": "sample.sync",
+      "name": "Sync Plugin",
+      "version": "1.0.0",
+      "requestedCapabilities": [
+        "file.open",
+        "file.save",
+        "network.fetch"
+      ],
+      "signature": {
+        "signer": "unknown",
+        "digest": "sha256-fixture"
+      }
+    },
+    "expected": {
+      "id": "network-and-file-plugin-denied",
+      "runtimeExecution": "disabled",
+      "executionAllowed": false,
+      "schemaErrorCount": 0,
+      "deniedCapabilities": [
+        "file.open",
+        "file.save",
+        "network.fetch"
+      ],
+      "unknownCapabilities": [],
+      "signatureTrusted": false,
+      "auditType": "plugin.deny",
+      "threatCount": 6,
+      "trustedPublisherCount": 0
+    }
+  },
+  {
+    "id": "unknown-capability-rejected",
+    "manifest": {
+      "id": "sample.future",
+      "name": "Future Plugin",
+      "version": "1.0.0",
+      "requestedCapabilities": [
+        "document.readMetadata",
+        "native.shell"
+      ],
+      "signature": null
+    },
+    "expected": {
+      "id": "unknown-capability-rejected",
+      "runtimeExecution": "disabled",
+      "executionAllowed": false,
+      "schemaErrorCount": 0,
+      "deniedCapabilities": [
+        "document.readMetadata",
+        "native.shell"
+      ],
+      "unknownCapabilities": [
+        "native.shell"
+      ],
+      "signatureTrusted": false,
+      "auditType": "plugin.deny",
+      "threatCount": 6,
+      "trustedPublisherCount": 0
+    }
+  }
+]

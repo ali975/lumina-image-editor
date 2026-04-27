@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-04-17T18:01:38.988Z",
+  "suite": "nightly-performance",
+  "benchmarks": [
+    {
+      "label": "brush",
+      "command": "npm.cmd run benchmark:brush",
+      "durationMs": 385,
+      "output": "> photoshop-alternative@0.0.0 benchmark:brush\n> node --experimental-strip-types scripts/run-brush-benchmark.ts\n\n{\n  \"traceCount\": 24,\n  \"pointsPerTrace\": 180,\n  \"rawPointCount\": 4320,\n  \"generatedDabCount\": 10404,\n  \"synthesisMs\": 11.695,\n  \"dabsPerMs\": 889.596\n}"
+    },
+    {
+      "label": "selection",
+      "command": "npm.cmd run benchmark:selection",
+      "durationMs": 389,
+      "output": "> photoshop-alternative@0.0.0 benchmark:selection\n> node --experimental-strip-types scripts/run-selection-stress.ts\n\n{\n  \"width\": 8192,\n  \"height\": 8192,\n  \"iterations\": 5,\n  \"sourceBytes\": 268435456,\n  \"previewBytes\": 9000000,\n  \"contourSampleStep\": 5,\n  \"scaledPreview\": true,\n  \"totalPreviewBytesAllocated\": 45000000\n}"
+    },
+    {
+      "label": "file-io",
+      "command": "npm.cmd run benchmark:file-io",
+      "durationMs": 450,
+      "output": "> photoshop-alternative@0.0.0 benchmark:file-io\n> node --experimental-strip-types scripts/run-file-io-benchmark.ts\n\n{\n  \"cases\": [\n    {\n      \"id\": \"psd-metadata-parse\",\n      \"metric\": \"parse-ms\",\n      \"value\": 1.0484000000000009,\n      \"budget\": 40,\n      \"passed\": true\n    },\n    {\n      \"id\": \"tiff-metadata-parse\",\n      \"metric\": \"parse-ms\",\n      \"value\": 0.5617000000000019,\n      \"budget\": 40,\n      \"passed\": true\n    },\n    {\n      \"id\": \"project-serialize\",\n      \"metric\": \"serialize-ms\",\n      \"value\": 1.2746000000000066,\n      \"budget\": 60,\n      \"passed\": true\n    },\n    {\n      \"id\": \"psdlite-serialize\",\n      \"metric\": \"serialize-ms\",\n      \"value\": 0.21510000000000673,\n      \"budget\": 60,\n      \"passed\": true\n    },\n    {\n      \"id\": \"project-bytes\",\n      \"metric\": \"bytes\",\n      \"value\": 2983,\n      \"budget\": 131072,\n      \"passed\": true\n    },\n    {\n      \"id\": \"psdlite-bytes\",\n      \"metric\": \"bytes\",\n      \"value\": 3005,\n      \"budget\": 131072,\n      \"passed\": true\n    }\n  ],\n  \"failures\": []\n}"
+    },
+    {
+      "label": "transform-sampling",
+      "command": "npm.cmd run benchmark:transform-sampling",
+      "durationMs": 438,
+      "output": "> photoshop-alternative@0.0.0 benchmark:transform-sampling\n> node --experimental-strip-types scripts/run-transform-sampling-benchmark.ts\n\n{\n  \"sourceWidth\": 8192,\n  \"sourceHeight\": 8192,\n  \"destinationWidth\": 1024,\n  \"destinationHeight\": 1024,\n  \"iterations\": 32,\n  \"checksum\": 12609472,\n  \"plan\": {\n    \"sourceWidth\": 8192,\n    \"sourceHeight\": 8192,\n    \"destinationWidth\": 1024,\n    \"destinationHeight\": 1024,\n    \"sourcePixels\": 67108864,\n    \"destinationPixels\": 1048576,\n    \"sourceBytes\": 268435456,\n    \"destinationBytes\": 4194304,\n    \"scratchBytes\": 4194304,\n    \"estimatedPeakBytes\": 276824064,\n    \"mode\": \"bilinear\",\n    \"resolvedMode\": \"bilinear\",\n    \"purpose\": \"downscale-preview\",\n    \"memoryBudgetBytes\": 536870912,\n    \"withinMemoryBudget\": true,\n    \"requiresScaling\": true,\n    \"scaleX\": 0.125,\n    \"scaleY\": 0.125,\n    \"tileSize\": 512,\n    \"tileCount\": 4\n  },\n  \"cases\": [\n    {\n      \"id\": \"large-downscale-planning\",\n      \"metric\": \"planning-ms\",\n      \"value\": 0.3444999999999965,\n      \"budget\": 250,\n      \"passed\": true\n    },\n    {\n      \"id\": \"large-downscale-memory\",\n      \"metric\": \"estimated-peak-bytes\",\n      \"value\": 276824064,\n      \"budget\": 536870912,\n      \"passed\": true\n    },\n    {\n      \"id\": \"large-downscale-tile-count\",\n      \"metric\": \"tile-count\",\n      \"value\": 4,\n      \"budget\": 4,\n      \"passed\": true\n    }\n  ],\n  \"failures\": []\n}"
+    },
+    {
+      "label": "panel",
+      "command": "npm.cmd run benchmark:panel",
+      "durationMs": 470,
+      "output": "> photoshop-alternative@0.0.0 benchmark:panel\n> node --experimental-strip-types scripts/run-panel-performance-benchmark.ts\n\n{\n  \"totalRows\": 10000,\n  \"viewportHeight\": 720,\n  \"scrollPasses\": 12,\n  \"maximumRenderedRows\": 34,\n  \"averageRenderedRows\": 33.333333333333336,\n  \"reductionRatio\": 300,\n  \"throttleMs\": 50,\n  \"failures\": []\n}"
+    }
+  ],
+  "totalDurationMs": 2132
+}

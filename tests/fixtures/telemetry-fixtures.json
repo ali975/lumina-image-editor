@@ -1,0 +1,59 @@
+[
+  {
+    "id": "workspace-preset-sanitized",
+    "event": {
+      "name": "workspace.preset-changed",
+      "payload": {
+        "preset": "photo",
+        "documentName": "secret-project",
+        "panelCount": 4
+      }
+    },
+    "expected": {
+      "id": "workspace-preset-sanitized",
+      "name": "workspace.preset-changed",
+      "payload": {
+        "preset": "photo",
+        "panelCount": 4
+      }
+    }
+  },
+  {
+    "id": "sensitive-mode-sanitized",
+    "event": {
+      "name": "privacy.sensitive-mode-toggled",
+      "payload": {
+        "enabled": true,
+        "filePath": "C:/secret/file.psd"
+      }
+    },
+    "expected": {
+      "id": "sensitive-mode-sanitized",
+      "name": "privacy.sensitive-mode-toggled",
+      "payload": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "id": "export-sanitized",
+    "event": {
+      "name": "document.exported",
+      "payload": {
+        "format": "png",
+        "width": 1920,
+        "height": 1080,
+        "layerName": "private-layer"
+      }
+    },
+    "expected": {
+      "id": "export-sanitized",
+      "name": "document.exported",
+      "payload": {
+        "format": "png",
+        "width": 1920,
+        "height": 1080
+      }
+    }
+  }
+]

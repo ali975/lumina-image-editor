@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-04-17T22:40:55.948Z",
+  "suite": "minimum-ci",
+  "steps": [
+    {
+      "label": "typecheck",
+      "command": "npx.cmd tsc -b",
+      "durationMs": 3905
+    },
+    {
+      "label": "lint",
+      "command": "npm.cmd run lint",
+      "durationMs": 5575
+    },
+    {
+      "label": "tests",
+      "command": "npm.cmd test",
+      "durationMs": 460
+    },
+    {
+      "label": "supply-chain-audit",
+      "command": "npm.cmd run audit:supply-chain",
+      "durationMs": 1514
+    },
+    {
+      "label": "tauri-check",
+      "command": "cargo check",
+      "durationMs": 725
+    }
+  ],
+  "totalDurationMs": 12179
+}

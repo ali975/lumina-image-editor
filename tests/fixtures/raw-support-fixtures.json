@@ -1,0 +1,52 @@
+[
+  {
+    "id": "dng-camera-not-claimed",
+    "fileName": "sample-camera.dng",
+    "mimeType": "image/x-adobe-dng",
+    "fileSize": 67108864,
+    "cameraMake": "FixtureCam",
+    "cameraModel": "Open-1",
+    "expected": {
+      "id": "dng-camera-not-claimed",
+      "resolvedFormatId": "raw",
+      "support": "unsupported",
+      "workflow": "unsupported",
+      "canImport": false,
+      "canExport": false,
+      "supportLabel": "Unsupported until licensed RAW pipeline exists",
+      "cameraIsClaimedSupported": false,
+      "cameraListRequiresDecoderAdr": true,
+      "colorPipelineImplemented": false,
+      "whiteBalanceImplemented": false,
+      "largeFileRejectedBeforeDecode": true,
+      "licensingRequirementCount": 3,
+      "futureSubsetCount": 5,
+      "hasCameraMetadata": true
+    }
+  },
+  {
+    "id": "vendor-raw-not-decoded",
+    "fileName": "wedding.nef",
+    "mimeType": "application/octet-stream",
+    "fileSize": 268435456,
+    "cameraMake": "Nikon",
+    "cameraModel": "Synthetic",
+    "expected": {
+      "id": "vendor-raw-not-decoded",
+      "resolvedFormatId": "raw",
+      "support": "unsupported",
+      "workflow": "unsupported",
+      "canImport": false,
+      "canExport": false,
+      "supportLabel": "Unsupported until licensed RAW pipeline exists",
+      "cameraIsClaimedSupported": false,
+      "cameraListRequiresDecoderAdr": true,
+      "colorPipelineImplemented": false,
+      "whiteBalanceImplemented": false,
+      "largeFileRejectedBeforeDecode": true,
+      "licensingRequirementCount": 3,
+      "futureSubsetCount": 5,
+      "hasCameraMetadata": true
+    }
+  }
+]

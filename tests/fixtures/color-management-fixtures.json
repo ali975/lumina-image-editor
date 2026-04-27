@@ -1,0 +1,62 @@
+[
+  {
+    "id": "srgb-red-d65-lab",
+    "srgb": [255, 0, 0],
+    "goldenLab": [53.2408, 80.0925, 67.2032],
+    "maxDeltaE": 0.0001,
+    "expected": {
+      "id": "srgb-red-d65-lab",
+      "lab": [53.2408, 80.0925, 67.2032],
+      "deltaEToGolden": 0,
+      "passed": true
+    }
+  },
+  {
+    "id": "srgb-green-d65-lab",
+    "srgb": [0, 255, 0],
+    "goldenLab": [87.7347, -86.1827, 83.1793],
+    "maxDeltaE": 0.0001,
+    "expected": {
+      "id": "srgb-green-d65-lab",
+      "lab": [87.7347, -86.1827, 83.1793],
+      "deltaEToGolden": 0,
+      "passed": true
+    }
+  },
+  {
+    "id": "srgb-blue-d65-lab",
+    "srgb": [0, 0, 255],
+    "goldenLab": [32.297, 79.1875, -107.8602],
+    "maxDeltaE": 0.0001,
+    "expected": {
+      "id": "srgb-blue-d65-lab",
+      "lab": [32.297, 79.1875, -107.8602],
+      "deltaEToGolden": 0,
+      "passed": true
+    }
+  },
+  {
+    "id": "neutral-gray-d65-lab",
+    "srgb": [128, 128, 128],
+    "goldenLab": [53.585, 0, 0],
+    "maxDeltaE": 0.0001,
+    "expected": {
+      "id": "neutral-gray-d65-lab",
+      "lab": [53.585, 0, 0],
+      "deltaEToGolden": 0,
+      "passed": true
+    }
+  },
+  {
+    "id": "warm-sample-d65-lab",
+    "srgb": [240, 180, 80],
+    "goldenLab": [77.1317, 11.9377, 57.8597],
+    "maxDeltaE": 0.0001,
+    "expected": {
+      "id": "warm-sample-d65-lab",
+      "lab": [77.1317, 11.9377, 57.8597],
+      "deltaEToGolden": 0,
+      "passed": true
+    }
+  }
+]

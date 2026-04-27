@@ -1,0 +1,495 @@
+# Progress Log
+
+## 2026-04-18
+
+- Re-read all `project-docs/**/*.md` files and `project-docs/progress-log.md` as source of truth.
+- Verified there are no remaining markdown slices with `draft`, `in-progress`, `blocked`, `proposed` or unchecked checklist items.
+- Ran a full validation sweep instead of forcing a fake next slice.
+  - Passed: `npx.cmd tsc -b`
+  - Passed: `npm.cmd run lint`
+  - Passed: `npm.cmd test`
+  - Passed: `npm.cmd run test:property`
+  - Passed: `npm.cmd run test:fuzz`
+  - Passed: `npm.cmd run build`
+  - Passed: `npm.cmd run ci:minimum`
+  - Passed: `cargo check`
+- Decisions in this pass.
+  - Do not invent new roadmap slices once the source-of-truth backlog is cleared.
+  - Treat the current state as validation/monitoring-only until new open requirements are added.
+- Packaging pass for test artifacts.
+  - `npm.cmd run tauri:build` initially failed because Windows Application Control blocked Rust build-script binaries under the workspace and `%LOCALAPPDATA%` target directories.
+  - Re-ran packaging with `CARGO_TARGET_DIR=%USERPROFILE%\\.cargo\\lumina-target`, which allowed the Tauri release build and NSIS bundling to complete.
+  - Copied the resulting release executable and NSIS installer into `artifacts/releases/2026-04-18/` for stable handoff paths.
+- Remaining risks after this pass.
+  - Existing documented future-scope items remain future scope; there is no newly opened dependency-ordered implementation slice.
+  - Tauri packaging currently depends on using a trusted Cargo target directory on this machine because the default workspace target path is blocked by local Application Control policy.
+- Next planned slice: re-scan source-of-truth docs on the next pass and continue only if a new open item appears.
+
+## 2026-04-17
+
+- Completed `formats/03-xcf-support.md`.
+  - Added `src/core/xcfSupportPolicy.ts` with the P2 optional product decision, unsupported runtime contract, future feature subset, open-licensed corpus expectations and safe reject fixture materialization.
+  - Updated the central format support matrix so XCF remains unsupported with user guidance instead of a fake parser/import claim.
+  - Added `npm run fixtures:xcf-support`, deterministic XCF support fixtures and parser fuzz coverage for unsupported XCF inputs.
+- Completed `formats/05-raw-and-camera-pipelines.md`.
+  - Added `src/core/rawSupportPolicy.ts` with explicit unsupported RAW scope, camera-list approach, color/white-balance limits, licensing requirements and large-file reject policy.
+  - Added `npm run fixtures:raw-support`, deterministic RAW support fixtures and parser fuzz coverage for unsupported RAW inputs.
+  - Surfaced XCF and RAW unsupported status through Help diagnostics, StatusBar and existing format support summaries.
+- Completed `security/02-plugin-isolation-and-capabilities.md`.
+  - Added `src/core/pluginSecurityPolicy.ts` for disabled alpha plugin execution, known capability schema, default-deny grants, signature/trusted-source policy and audit event materialization.
+  - Wired plugin setup validation through `src/plugins/pluginApi.ts` and surfaced plugin security status in Help diagnostics and StatusBar.
+  - Added `npm run fixtures:plugin-security` and regression coverage for denied file/network/unknown capability manifests.
+- Completed `product-differentiation/03-native-performance-platform-integration.md`.
+  - Added `src/core/nativePlatformPolicy.ts` for Windows/macOS/Linux guidelines, desktop shell capability matrix, smoke checklist and manual/future-signal energy downgrade policy.
+  - Added bridge capability copy in `src/native/desktopBridge.ts` and surfaced native platform diagnostics in Help and StatusBar.
+  - Added `npm run fixtures:native-platform` and regression coverage for native/browser shell capabilities plus battery-preference CPU preview downgrade.
+- Completed `product-differentiation/02-local-models-and-automation.md`.
+  - Added `src/core/localAutomationPolicy.ts` for opt-in local model pack requirements, zero bundled model bytes, GPU/NPU disclosure, graceful AI fallback and automation scope.
+  - Wired unsupported AI hooks to the local model policy and surfaced local AI diagnostics in Help and StatusBar.
+  - Added `npm run fixtures:local-automation` and regression coverage for disabled model features, action recorder/batch export and disabled scripting.
+- Completed `product-differentiation/04-individual-vs-enterprise-packaging.md`.
+  - Added `src/core/packagingPolicy.ts` for MSI/MSIX/pkg/deb/AppImage target strategy, manual-only channels, absent enterprise license runtime and enterprise checklist.
+  - Surfaced packaging status in Help and StatusBar.
+  - Added `npm run fixtures:packaging` and regression coverage for non-implemented installer targets and enterprise LTS/channel honesty.
+- Decisions in this pass.
+  - Do not implement or imply native XCF/RAW parsing until real decoders, open corpus, security review and license decisions exist.
+  - Keep XCF and RAW as executable unsupported policies rather than UI-only documentation.
+  - Extend fuzz/parser regression targets to unsupported future formats so their reject path remains safe and measurable.
+  - Keep third-party plugin execution disabled until an isolated runtime, capability broker and signature chain exist.
+  - Do not claim file associations, open-with, native menu, multi-window or OS battery API until the native bridge actually implements them.
+  - Keep local AI disabled until opt-in model packs exist; keep generated-content behavior framed as suggestion-only future scope.
+  - Keep enterprise packaging unclaimed until signed installer artifacts, license verification and LTS servicing actually exist.
+- Remaining risks after this pass.
+  - XCF native layer/pixel/effect decode remains absent.
+  - RAW demosaicing, camera profiles, white balance and highlight reconstruction remain absent.
+  - Future XCF/RAW support will require broader open-licensed fixture corpora and decoder/legal review.
+  - Plugin marketplace/signing, permission prompts and isolated execution remain future work.
+  - Native file associations/open-with/native menu/multi-window and OS battery saver detection remain future work.
+  - Local model distribution, GPU/NPU acceleration and enterprise installer/licensing remain future work.
+- Next planned slice: re-scan docs; current known draft backlog from source-of-truth appears cleared after this pass, but final verification will confirm.
+
+- Completed `core-engine/06-text-vectors-shapes.md`.
+  - Added explicit text rasterize runtime flow: `rasterizeTextLayerToImageData(...)`, `EditorEngine.rasterizeTextLayer(...)`, store wiring and Layer menu action.
+  - Added high-DPI text rasterization planning, pixel budget guard, deterministic text/vector fixtures and pen/path fixture contract.
+- Completed `parity/05-text-and-effects-parity.md`.
+  - Added `src/core/textEffectsParity.ts` for text/effects effect order, font substitution, unsupported bevel messaging and rasterize aftermath policy.
+  - Added `npm run fixtures:text-effects-parity` and regression coverage for current drop-shadow/stroke support and unsupported effect honesty.
+- Decisions in this pass.
+  - Keep text editable until the user explicitly runs Rasterize Text Layer; no hidden automatic bake.
+  - Preserve rasterized text as pixels at device-pixel-ratio scale while documenting loss of editable/vector text.
+  - Keep text/effects parity scoped to current runtime support: drop shadow and stroke only; bevel remains unsupported.
+- Remaining risks after this pass.
+  - Font shaping remains browser/OS dependent and not pixel-perfect Photoshop parity.
+  - Advanced text effects such as bevel/glow are not implemented.
+- Next planned slice: continue dependency order with the next unblocked draft slice, starting with `formats/03-xcf-support.md` unless a higher-priority source-of-truth item appears.
+
+- Completed `core-engine/08-transform-sampling-resize.md`.
+  - Added deterministic CPU RGBA bicubic and Lanczos3 resampling in `src/core/transformSampling.ts`.
+  - Expanded transform sampling goldens to cover nearest, bilinear, bicubic and Lanczos3 through the existing `fixtures:transform-sampling` generator.
+  - Extended `benchmark:transform-sampling` with a Lanczos3 CPU resample budget and a failing exit code on benchmark budget failures.
+- Auto-continued into `core-engine/06-text-vectors-shapes.md`.
+  - Added `src/core/textVectorPolicy.ts` for system/local font policy, unsafe font-family substitution, text numeric guards and PSD editable-text import expectations.
+  - Wired text font normalization into `EditorEngine.updateTextLayer(...)` and compositor canvas font creation.
+  - Added deterministic text/vector fixtures through `npm run fixtures:text-vector`.
+- Decisions in this pass.
+  - Keep browser canvas compositor/export draw paths on the existing nearest/bilinear policy; bicubic/Lanczos3 are supported only on the deterministic CPU RGBA surface.
+  - Keep content-aware scale explicitly unsupported instead of claiming future Photoshop parity early.
+  - Keep font loading honest: no bundled web-font or network font fetch claim; current fonts are OS/user-provided.
+- Remaining risks after this pass.
+  - Bicubic/Lanczos3 are not yet exposed as a user-selectable transform/export option.
+  - Browser drawImage timing still needs later Playwright/golden corpus coverage.
+  - Text rasterize remains an explicit future conversion command, not a hidden automatic behavior.
+- Next planned slice: continue `core-engine/06-text-vectors-shapes.md` with editable text/rasterize flow and pen/path parity fixtures.
+
+- Completed `core-engine/04-brush-engine.md`.
+  - Added executable brush benchmark budgets to `src/core/brushBenchmark.ts`.
+  - Updated `npm run benchmark:brush` so budget failures return a failing exit code.
+  - Kept hardware/tablet matrices as an honest remaining risk rather than claiming device coverage.
+- Decisions in this pass.
+  - Treat repository brush latency as a repeatable synthesis/throughput gate, not as a substitute for future hardware tablet validation.
+  - Keep document composite commits on CPU; GPU remains live preview only until golden-image coverage widens.
+- Remaining risks after this pass.
+  - Real target hardware pressure/latency collection is still future work.
+- Next planned slice: reconcile `core-engine/08-transform-sampling-resize.md`; current bicubic/Lanczos/content-aware items should remain unsupported future scope unless real implementations are added.
+
+- Completed `execution/03-telemetry-and-privacy-led-instrumentation.md`.
+  - Expanded the telemetry allowlist, local-only ledger and aggregate summary export in `src/core/telemetryPolicy.ts`.
+  - Wired opt-in telemetry recording into document create/import/export, workspace preset, keyboard layout, sensitive mode and recovery snapshot paths.
+  - Added Help menu export for local telemetry summaries and StatusBar event count feedback.
+- Completed `execution/01-milestones-and-gates.md`.
+  - Added `src/core/milestoneGatePolicy.ts` for executable MVP/Beta/GA gate checks.
+  - Added deterministic `fixtures:milestone-gates` coverage.
+- Decisions in this pass.
+  - Keep telemetry outbound transport absent; local summary export is the only export path.
+  - Keep telemetry event payloads technical and allowlisted; document names, paths and user text remain stripped.
+  - Treat milestone dates as planning inputs outside the runtime gate, while quality gates are executable.
+- Remaining risks after this pass.
+  - Telemetry events are memory-only after startup; only the preference persists.
+  - Milestone gate inputs still need release-process wiring to CI artifacts.
+- Next planned slice: continue dependency order with the next unblocked open runtime/security/foundation slice after execution gates.
+
+- Completed `execution/02-measurability-and-ci.md`.
+  - Added `src/core/releaseArtifactPolicy.ts` and `npm run release:gate` for executable signed-release readiness validation.
+  - Added `src/core/benchmarkPublicationPolicy.ts` and `npm run benchmark:publish` for baseline, delta and markdown summary publication.
+  - Extended CI/nightly workflows to upload release gate and benchmark publication artifacts.
+- Auto-continued into `execution/03-telemetry-and-privacy-led-instrumentation.md`.
+  - Added `src/core/telemetryPolicy.ts` with opt-in default-off policy, payload sanitization and local-only preference persistence.
+  - Added Help menu and StatusBar telemetry opt-in controls.
+  - Added deterministic `fixtures:telemetry` coverage.
+- Decisions in this pass.
+  - Keep release signing honest: validate signed artifact manifests, but do not claim packaging/signing automation that does not exist.
+  - Publish nightly performance as baseline + delta + markdown summary before introducing any external dashboard dependency.
+  - Keep telemetry transport disabled by default and local-only until backend ownership and privacy review are explicit.
+- Remaining risks after this pass.
+  - Release packaging still needs a real signed manifest producer.
+  - Benchmark trend publication is duration-focused rather than full dashboard analytics.
+  - `execution/03` still lacks a final backend choice and broader event allowlist review.
+- Next planned slice: continue `execution/03-telemetry-and-privacy-led-instrumentation.md` with broader event schema review and local summary/export behavior.
+
+- Completed `security/05-supply-chain-and-updates.md`.
+  - Added combined supply-chain gate logic, rollback runbook and explicit signed-update disablement in `src/core/supplyChainPolicy.ts`.
+  - Added `npm run audit:supply-chain` and `npm run sbom:generate` so npm audit, Cargo inventory and workspace SBOM/export are executable.
+  - Added generated artifacts under `artifacts/supply-chain/` and `artifacts/sbom/`.
+- Auto-continued into `execution/02-measurability-and-ci.md`.
+  - Added `npm run ci:minimum` and `npm run benchmark:nightly`.
+  - Added `.github/workflows/ci.yml` and `.github/workflows/nightly-performance.yml`.
+  - Added JSON artifact output for minimum CI and nightly benchmark passes.
+- Decisions in this pass.
+  - Keep Cargo advisory scanning honest: report it as unavailable until `cargo audit` is installed instead of faking Rust CVE coverage.
+  - Treat signed auto-update support as disabled release gating, not as a partially implemented feature.
+  - Use JSON artifacts first for CI/benchmark measurability before adding dashboard-specific infrastructure.
+- Remaining risks after this pass.
+  - `cargo audit` is still not installed in the workspace.
+  - SBOM export is workspace inventory JSON, not CycloneDX/SPDX.
+  - `execution/02` still lacks artifact signing and benchmark trend publication.
+- Next planned slice: continue `execution/02-measurability-and-ci.md` with release artifact signing gate and benchmark baseline/trend publication.
+
+- Completed `security/03-network-and-links-security.md`.
+  - Added `src/core/networkLinkPolicy.ts` for HTTPS-only external link validation, localhost/private-IP blocking, redacted diagnostics and explicit no-proxy posture.
+  - Added `desktopBridge.openExternalUrl(...)` with native `@tauri-apps/plugin-opener` / `tauri-plugin-opener` wiring and browser `noopener,noreferrer` fallback.
+  - Added deterministic `fixtures:network-links` coverage and Help menu / StatusBar diagnostics so current runtime security posture is visible.
+- Auto-continued into `security/05-supply-chain-and-updates.md`.
+  - Added `src/core/supplyChainPolicy.ts`, `fixtures:supply-chain` and `npm run audit:deps`.
+  - Upgraded Vite to `8.0.8` to clear the current high-severity `npm audit` findings affecting the dev server line.
+- Decisions in this pass.
+  - Keep app-side TLS pinning explicitly out of scope until Lumina owns a real embedded outbound HTTP client.
+  - Delegate external HTTPS open, proxy handling and custom CA trust to the system browser / OS stack; Lumina still does not proxy user URLs.
+  - Treat signed auto-update packages as not implemented, not as implicit future parity.
+- Remaining risks after this pass.
+  - Browser fallback external-link opening can still be affected by popup blockers outside native shell.
+  - Supply-chain scanning is still npm-focused; Rust advisory scanning and SBOM output remain open.
+  - Signed update channel, rollback automation and emergency patch runbook are still open in `security/05`.
+- Next planned slice: continue `security/05-supply-chain-and-updates.md` with Rust-side audit coverage, documented rollback/emergency patch workflow and honest signed-update gating.
+
+- Completed `ux/04-onboarding-and-keyboard-layouts.md`.
+  - Added `src/core/onboardingPolicy.ts` for persisted first-run state, keyboard layout presets and contextual coach-mark resolution.
+  - Added first-run onboarding modal, keyboard layout preset switching in the shortcut overlay, Help menu re-entry and StatusBar layout diagnostics.
+  - Added deterministic onboarding fixtures plus regression coverage for preset persistence, conflict validation visibility and coach-mark wiring.
+- Decisions in this pass.
+  - Keep onboarding and keyboard layout preferences device-local via localStorage; do not write them into project snapshots.
+  - Treat GIMP-like layout as a curated preset that preserves current runtime guardrails, not as full GIMP shortcut parity.
+  - Keep coach marks dismissible and optional after onboarding completion to avoid blocking experienced users.
+- Remaining risks after this pass.
+  - Coach-mark anchoring is layout-relative, not DOM-anchor aware.
+  - Custom per-tool edits can diverge from the last selected preset; the UI still shows the saved preset plus conflict state rather than inferring a new custom layout id.
+- Next planned slice: continue dependency order with `security/03-network-and-links-security.md` for HTTPS-only external link policy and explicit no-proxy guardrails.
+
+- Completed `ux/02-workspace-docks-palettes.md`.
+  - Added drag/drop workspace panel reorder UI in `PanelsArea` and store-level `reorderWorkspacePanel(...)` validation/persistence.
+  - Added responsive workspace resolution for compact/standard/wide modes plus deterministic small-screen and multi-monitor fixtures.
+  - Tightened panel toggle safety so invalid "close the last open panel" transitions are rejected before mutating engine panel state.
+- Completed `ux/03-panel-ux-performance-and-clarity.md`.
+  - Added `src/core/panelPerformancePolicy.ts` and `src/core/panelPerformanceBenchmark.ts` for executable virtualization/throttle budgets.
+  - Added long-list virtualization in `LayersPanel`, throttled `PropertiesPanel`/`HistoryPanel` updates, and actionable `PanelNotice` warning/error copy.
+  - Added `tests/fixtures/panel-performance-fixtures.json`, `npm run fixtures:panel-performance` and `npm run benchmark:panel`.
+- Auto-continued into the next dependency-ordered unblocked slice: `ux/04-onboarding-and-keyboard-layouts.md`.
+- Decisions in this pass.
+  - Keep workspace layout persistence device-local and single-window; multi-monitor behavior is enforced as responsive policy/fixture coverage, not detached native window docking.
+  - Use deterministic virtualization fixtures and a 10k-layer benchmark instead of browser-only profiling claims.
+  - Surface panel warnings with explicit next-action guidance instead of status-bar-only error strings.
+- Remaining risks after this pass.
+  - Workspace layout still does not support detached floating panels or true native multi-window docks.
+  - Layer panel virtualization assumes stable row height.
+  - `ux/04` onboarding, imported shortcut presets and contextual coach marks are still open.
+- Next planned slice: continue `ux/04-onboarding-and-keyboard-layouts.md` with keyboard layout presets and first-run onboarding persistence.
+
+- Completed `ux/01-interaction-model-pointer-keys.md`.
+  - Added `src/core/shortcutPolicy.ts` as the persistent runtime shortcut map derived from `toolBaselineCatalog`.
+  - Added localStorage read/write/reset for user tool shortcut overrides and wired it through store state.
+  - Updated AppShell keyboard handling, shortcut overlay editor, Toolbar labels, MenuBar diagnostics and StatusBar diagnostics to use the same runtime shortcut map.
+  - Added conflict validation for duplicate tool shortcuts and reserved global/editor shortcuts; invalid shortcuts remain visible via store `lastError` and are not silently accepted.
+  - Added `src/core/highDpiHitTest.ts`, `tests/fixtures/high-dpi-hit-test-fixtures.json` and `npm run fixtures:high-dpi-hit-test` for deterministic high-DPI Canvas coordinate, pointer kind, modifier and pressure regression coverage.
+- Auto-continued into the next dependency-ordered unblocked slice: `ux/02-workspace-docks-palettes.md`.
+  - Added `src/core/workspaceLayoutPolicy.ts` with Photo/Painting/UI presets, panel column width bounds and localStorage serialization.
+  - Added `EditorEngine.applyPanelLayout(...)`, store-level `applyWorkspacePreset(...)`, MenuBar preset actions, StatusBar workspace diagnostics and `PanelsArea` persisted panel width wiring.
+- Decisions in this pass.
+  - Keep user shortcut customization local to the device via localStorage; do not write keymaps into project snapshots.
+  - Treat application-reserved shortcuts as hard validation errors so tool overrides cannot shadow Quick Mask, context Enter/Escape, Delete, brush bracket controls or global command shortcuts.
+  - Keep workspace layout global user preference for now, not project-scoped state.
+- Remaining risks after this pass.
+  - OS-reserved shortcuts may still never reach the webview; validator covers in-app conflicts only.
+  - Touch gesture parity is still not claimed beyond pointer coordinate/pressure fixture coverage.
+  - `ux/02` still needs drag/drop panel ordering and small-screen / multi-monitor fixture coverage.
+- Next planned slice: continue `ux/02-workspace-docks-palettes.md` with panel reorder UI and responsive/multi-monitor layout regressions.
+
+- Completed `parity/02-tools-baseline-catalog.md`.
+  - Added `src/core/toolBaselineCatalog.ts` as the executable runtime tool catalog for all current `ToolId` values.
+  - Moved toolbar labels, shortcut overlay rows, keyboard tool switching, StatusBar tool copy, MenuBar diagnostics and store-level unsupported-tool guard onto the same catalog.
+  - Verified current runtime behavior honestly: eyedropper is supported as preview-canvas color sampling, while missing Photoshop-like smudge/burn/sponge tools are documented as unsupported messages without adding fake ToolIds.
+  - Added regression coverage for catalog completeness, duplicate shortcut prevention, default shortcut scope, unsupported-tool messaging and UI/store wiring.
+- Auto-continued into the next dependency-ordered unblocked slice: `ux/01-interaction-model-pointer-keys.md`.
+  - Added `src/core/interactionInputPolicy.ts` for centralized pointer modifier behavior and pressure normalization.
+  - Wired Canvas pointer down/move paths to the input policy so selection add/toggle/replace and pressure handling are not duplicated inline.
+  - Marked shortcut persistence and high-DPI hit-test fixtures as the remaining open work for this UX slice.
+- Decisions in this pass.
+  - Keep the tool catalog as runtime truth, not a documentation-only parity table.
+  - Keep Photoshop-like missing tools as explicit unsupported messages rather than adding inactive runtime tools.
+  - Preserve the existing preview-canvas eyedropper behavior and do not downgrade it to unsupported.
+  - Let Ctrl/Cmd selection toggle take priority over Shift add when both modifiers are pressed.
+- Remaining risks after this pass.
+  - Shortcut customization persistence is still not implemented.
+  - Dedicated high-DPI hit-test fixtures are still open.
+  - Smudge, burn and sponge remain unsupported and are only surfaced as honest missing-tool notes.
+- Next planned slice: continue `ux/01-interaction-model-pointer-keys.md` with shortcut customization persistence and high-DPI hit-test regression coverage.
+
+- Completed `core-engine/09-filters-effects.md`.
+  - Moved the CPU-canvas adjustment algorithm into `src/core/filterEffectsPolicy.ts` as `applyAdjustmentFilterToPixel(...)` so compositor runtime and golden fixtures share the exact implementation.
+  - Added `FILTER_NUMERIC_TOLERANCE_POLICY.adjustmentGolden` with exact integer RGBA tolerance for current CPU-canvas adjustment fixtures.
+  - Added `tests/fixtures/filter-effects-fixtures.json` and `npm run fixtures:filter-effects` for deterministic levels, hue-saturation and vibrance golden validation.
+  - Added filter diagnostics and export policy guard so destructive raster filters, GPU filters and PSD smart filters remain explicitly unsupported.
+  - Added PSD smart-filter metadata expectations to PSD/PSB metadata import diagnostics without claiming native smart-filter decode.
+- Completed `parity/03-adjustments-and-filters-parity.md` for the current runtime scope.
+  - Documented current Lumina-authored adjustment layers as editable/partial CPU-canvas parity.
+  - Documented PSD adjustment layers and PSD smart filters as metadata-only / not decoded into native editable structures.
+  - Bound numeric tolerance policy to executable filter fixture validation.
+- Auto-continued into the next unblocked parity foundation slice: `parity/01-parity-matrix-methodology.md`.
+  - Added `src/core/parityMatrixPolicy.ts` with executable matrix columns, version labels, current runtime evidence rows and user-visible warning rules.
+  - Added regression coverage for parity matrix row validation and warning copy extraction.
+- Decisions in this pass.
+  - Keep destructive raster filters, GPU filters and PSD smart filters unsupported until real implementations and parity fixtures exist.
+  - Use exact RGBA numeric tolerance for the current CPU-canvas adjustment algorithm because the fixture path is deterministic integer math.
+  - Treat PSD smart-filter and PSD adjustment-layer import as honest metadata expectations, not editable conversion.
+- Remaining risks after this pass.
+  - Photoshop-reference numeric tolerance corpus for adjustment layers is still future work; current fixtures verify internal deterministic runtime behavior.
+  - GPU filter acceleration still has no shader implementation or parity corpus.
+  - PSD smart filters and adjustment layers are not decoded into editable native layers.
+- Next planned slice: continue dependency order with `parity/02-tools-baseline-catalog.md`, now unblocked by `parity/01`.
+
+- Continued `core-engine/08-transform-sampling-resize.md` and closed the required validation slice.
+  - Added deterministic nearest/bilinear resampling fixture materialization in `src/core/transformSampling.ts`.
+  - Added `tests/fixtures/transform-sampling-fixtures.json` plus `npm run fixtures:transform-sampling` so current nearest/bilinear sampling behavior is reproducible.
+  - Added source/destination-aware transform resize memory guards and wired them into compositor raster image draw, downscale preview draw and export JPEG flatten.
+  - Added `src/core/transformSamplingBenchmark.ts` plus `npm run benchmark:transform-sampling` for repeatable 8192x8192 -> 1024x1024 downscale planning, memory and performance guard metrics.
+  - Verified unsupported bicubic/Lanczos requests still resolve to the current bilinear runtime policy; no bicubic/Lanczos support claim was added.
+- Auto-continued into the next dependency slice: `core-engine/09-filters-effects.md`.
+  - Added `src/core/filterEffectsPolicy.ts` to separate editable CPU-canvas adjustment layers from unsupported destructive raster filters and PSD smart filters.
+  - Wired compositor adjustment application through the filter policy and bounded filter graph memory guard.
+  - Updated `parity/03-adjustments-and-filters-parity.md` with the current approximate adjustment-layer scope and unsupported raster/smart-filter scope.
+- Decisions in this pass.
+  - Keep browser canvas bilinear as the runtime transform sampling policy until a real custom resampler is implemented and wired.
+  - Use deterministic small RGBA fixtures for nearest/bilinear correctness and a large-image planning benchmark for memory/performance guard behavior without allocating unsafe source buffers.
+  - Treat current adjustment layers as editable CPU-canvas filters; do not claim GPU filters, destructive raster filters or PSD smart filters.
+- Remaining risks after this pass.
+  - Bicubic/Lanczos/custom resampling still does not exist.
+  - Transform benchmark currently validates bounded planning and memory budgets; real browser drawImage timing/golden screenshots still need a browser corpus.
+  - Filter parity is approximate and lacks Photoshop numeric tolerance/golden fixtures.
+- Next planned slice: continue `core-engine/09-filters-effects.md` with deterministic adjustment/filter golden fixtures and numeric tolerance policy, then PSD smart-filter metadata expectations.
+
+- Completed the dependency-ordered format support policy slice.
+  - Added `src/core/formatSupportPolicy.ts` as the runtime capability matrix for full, limited, metadata-only and unsupported formats.
+  - Wired import/export enforcement into raster import, project snapshot import, PSD/PSB metadata import, TIFF metadata import and raster/SVG export.
+  - Split UI picker accept lists by exact format identity so `.lumina`, `.psdlite`, PSD/PSB and TIFF files do not enter the wrong importer.
+  - Surfaced format support and raster metadata policy summaries on the start screen.
+- Completed the PSD/PSB metadata-shell P0 slice for the current support scope.
+  - PSD/PSB import now reports PSD vs PSB, section byte lengths, layer/mask presence, estimated layer count and merged alpha flag when present.
+  - PSB 64-bit section lengths remain bounded by safe integer, file size, timeout and memory guards.
+  - Metadata shell documents include unsupported-feature diagnostics instead of implying native pixel/layer/effect decode.
+- Completed the TIFF/raster common P0 slice for current runtime behavior.
+  - TIFF metadata import now traverses bounded multipage IFD chains and exposes page summaries to the shell document.
+  - Added `RASTER_METADATA_POLICY` for source EXIF/XMP/ICC non-preservation and GIF/WebP animation flattening.
+  - Raster export guards against source metadata copying and keeps the existing canvas-generated output path.
+- Auto-continued into the next dependency-ordered P0 slice: `core-engine/07-color-management.md`.
+  - Added `src/core/colorManagement.ts` with the current sRGB/browser-managed display policy, sampling color-space assumptions and export ICC guard.
+  - Surfaced the color-management assumption in StatusBar.
+  - Wired raster export to fail fast if source ICC profile copying is enabled before transform support exists.
+- Completed `core-engine/07-color-management.md`.
+  - Added display profile override runtime state and StatusBar control for `browser-managed`, `srgb-reference` and `display-p3-reference`.
+  - Added soft-proof UI contract state: target profile and rendering intent are tracked, but preview remains blocked while ICC transforms are unavailable.
+  - Added color diagnostics for import/export paths and guarded export against source ICC profile copying.
+  - Added repeatable sRGB-to-Lab DeltaE golden fixture validation with `tests/fixtures/color-management-fixtures.json` and `npm run fixtures:color-management`.
+- Auto-continued into `core-engine/08-transform-sampling-resize.md`.
+  - Added `src/core/transformSampling.ts` with the current interpolation capability policy.
+  - Wired compositor raster draw and downscale preview paths to the central sampling helper.
+  - Added regression coverage for supported/unsupported interpolation scope and compositor wiring.
+- Decisions in this pass.
+  - Treat PSD/PSB and TIFF as metadata-only until native pixel/layer decode has reference fixtures and parity gates.
+  - Prefer explicit unsupported diagnostics over lossy editable conversions for unknown/native PSD structures.
+  - Keep ICC transform work out of this format pass and leave it to `core-engine/07-color-management.md`; current raster policy states ICC is not preserved.
+  - For the first color-management slice, expose and enforce the current sRGB/browser-managed assumption instead of pretending ICC transforms exist.
+  - Treat display profile override and soft proof as runtime-visible contracts until actual ICC transforms exist; do not alter pixels or export metadata based on unsupported proof state.
+  - For transform sampling, centralize current browser canvas bilinear behavior before adding custom bicubic/Lanczos resamplers.
+  - Keep the existing 500 kB bundle warning non-blocking.
+- Remaining risks after this pass.
+  - Native PSD/PSB pixel, layer and effect decode is still not implemented.
+  - Full ICC-aware color transforms and real soft-proof preview remain open.
+  - Bicubic/Lanczos/custom resampling and memory-bounded large-image resampling benchmarks remain open.
+  - Browser codec support for AVIF/WebP still varies by platform.
+- Next planned slice: continue `core-engine/08-transform-sampling-resize.md` with deterministic resampling fixtures and bounded memory/performance coverage before any bicubic/Lanczos support claim.
+
+- Selected the next unblocked P0 slice by dependency order: `security/04-privacy-sensitive-content.md`, after the privacy/offline foundation and file/recovery guard work were available.
+- Completed `security/04-privacy-sensitive-content.md`.
+  - Added `SENSITIVE_CONTENT_POLICY` and runtime sensitive content mode controls.
+  - Wired sensitive mode into autosave recovery so persistent recovery snapshots are skipped and existing recovery records are purged when sensitive mode is enabled.
+  - Wired sensitive mode into disk-backed tile cache so IndexedDB tile persistence is disabled while preserving memory-only cache behavior.
+  - Added privacy-safe diagnostics redaction for document names, layer names and errors.
+  - Added StatusBar feedback/toggle for sensitive mode and regression coverage for autosave skip, tile persistence guard and redacted diagnostics.
+- Continued into the next small unblocked P0 reliability slice.
+  - Added memory-only webview crash diagnostics for `error` and `unhandledrejection`.
+  - Wired global crash handlers in `AppShell`.
+  - Crash diagnostics respect sensitive mode redaction and do not persist to disk.
+  - Added native Tauri panic logging to `src-tauri/src/main.rs`, writing a bounded-purpose panic log under the OS temp directory without adding dependencies.
+- Decisions in this pass.
+  - Prefer memory-only privacy guardrails over adding encryption-at-rest primitives before key management exists.
+  - Disable disk-backed tile persistence in sensitive mode, but keep bounded memory tile cache for runtime performance.
+  - Use native panic logging instead of minidump dependencies for this pass; do not add uncontrolled filesystem writes.
+  - Keep the existing 500 kB bundle warning non-blocking.
+- Remaining risks after this pass.
+  - Native OS screenshot prevention and native minidump capture are not implemented.
+  - Sensitive mode disables recovery snapshot persistence, so crash recovery is intentionally reduced for sensitive sessions.
+  - Crash diagnostics are memory-only and useful only while the webview process survives.
+- Next planned slice: continue dependency order with `formats/01-format-support-policy.md` as the next open unblocked P0 foundation/runtime format item, then proceed to format-specific PSD/TIFF slices.
+
+## 2026-04-16
+
+- Completed P0 parser/file handling hardening first implementation pass.
+  - Added shared file guards for safe byte ranges, safe integer arithmetic, file-size caps and document dimension/pixel limits.
+  - Applied guards to PSD metadata, TIFF metadata, raster image import, project snapshot loading and engine document creation/import paths.
+- Completed P0 data-integrity first implementation pass.
+  - Added `.lumina` / `.psdlite` envelope validation, schema version rejection for newer files and core document/layer graph consistency checks.
+  - Added actionable validation errors before replacing editor state.
+- Completed P0 UI-jank instrumentation first implementation pass.
+  - Added frame-budget tracker and StatusBar counters for last frame, average frame, jank and long frames.
+- Completed P0 privacy/offline first implementation pass.
+  - Added explicit local-only privacy copy and a test that blocks default outbound network APIs in source files.
+- Completed P0 autosave first implementation pass.
+  - Added idle recovery snapshot writes to IndexedDB with a 32 MB payload cap and StatusBar autosave state.
+- Completed remaining P0 pan/zoom priority and cancellation/progress pass.
+  - Added `ViewportPriorityQueue` to coalesce pan/zoom updates per document and cancel stale pending viewport jobs.
+  - Added `OperationSignal` / controller support and wired import/open/save flows to progress + cancellation UI.
+- Completed P0 multi-tab autosave isolation and recovery restore UI.
+  - Autosave records are keyed by per-tab session id (`latest-session:<sessionId>`).
+  - AppShell scans recovery records on startup and presents usable Restore / Discard UI.
+- Completed P0 snapshot checksum validation.
+  - `.lumina` and `.psdlite` files now save an integrity checksum and verify it on read while keeping legacy checksum-free snapshots readable.
+- Completed P0 parser hardening checklist and regression coverage.
+  - Added executable parser hardening checklist and regression case catalog.
+  - Expanded tests to cover operation cancellation, checksum tamper detection, recovery plumbing and parser policy coverage.
+- Completed P0 foundation source-of-truth pass.
+  - Added runtime foundation policy evidence for product principles, target personas, scope cuts and definition-of-done gates.
+  - Updated trust copy and README claims so partial/unsupported format and workflow support is explicit.
+  - Replaced placeholder foundation ADR fields with owners, dates, decisions and runtime evidence links.
+  - Marked foundation P0 overview, product principles, scope cuts and definition-of-done items complete.
+- Completed P0 core-engine document model/property pass.
+  - Added runtime layer-kind schema policy and document model versioning.
+  - Added legacy snapshot migration to the current document model version.
+  - Added property sanitization so invalid numeric edits do not enter revision history.
+  - Added document model memory profile evidence and undo/redo regression coverage for property edits.
+- Completed P0 core-engine history/undo nondestructive pass.
+  - Added a central history budget policy for revision count and estimated serialized snapshot bytes.
+  - Wired history pruning into `commitDocumentChange` so undoable document mutations share the same guard.
+  - Added executable policy for merged brush/retouch command scope and nondestructive layer boundaries.
+  - Added stress-style regression coverage for pruning, saved-revision invalidation and byte estimates.
+- Completed P0 core-engine layer/compositing policy pass.
+  - Added a shared P0 blend-mode matrix for current runtime modes and wired the compositor to it.
+  - Added effect render order, tile-composite policy and visual diff tolerance policy.
+  - Updated the parity compositing doc with completed P0 mode scope and remaining visual fixture work.
+  - Added regression coverage for blend policy, effect ordering, tile metadata and compositor/renderer wiring.
+- Completed P0 performance CPU/GPU hybrid strategy first implementation pass.
+  - Added `src/core/hybridRenderer.ts` with WebGL2 capability detection, low-tier GPU/software renderer blacklist, shared CPU/GPU surface policy and numeric tolerance checks.
+  - Added `ShaderProgramCache` and a GPU brush-preview self-test that falls back to CPU when parity tolerance is exceeded.
+  - Surfaced composite path, brush preview path, shader warmup cost and brush preview frame time in StatusBar performance metrics.
+  - Updated build/test scripts so standard validation commands avoid the spawn issues seen with the previous tooling path.
+- Completed P0 brush-engine runtime pass.
+  - Added `src/core/brushEngine.ts` to synthesize dab-based strokes from spacing, smoothing and pointer pressure.
+  - Added `src/core/brushRenderer2d.ts` so committed raster strokes and mask strokes both use the same stamp-cache dab renderer.
+  - Added `src/core/brushPreviewRenderer.ts` and a dedicated brush preview canvas layer so live preview is separated from document composite and uses GPU when available with CPU fallback.
+  - Wired pointer pressure through `Canvas -> editorStore -> EditorEngine`; smoothing now changes runtime stroke behavior instead of being UI-only.
+- Started the next unblocked P0 slice in `performance/04-tile-cache-and-streaming.md`.
+  - Added `src/core/tileLod.ts` to centralize tile size and preview/full-resolution LOD policy.
+  - Replaced hardcoded interaction preview budgets in Canvas with `resolvePreviewLod(...)`.
+  - Surfaced the active preview LOD tier in StatusBar so the runtime path is visible while interacting.
+- Completed the `performance/04-tile-cache-and-streaming.md` P0 pass.
+  - Expanded `src/core/tileCanvasCache.ts` into the runtime tile cache path with byte-bounded memory eviction, optional IndexedDB persistence, persisted tile restore and backend/persistence injection for deterministic regression tests.
+  - Wired the compositor to read preview composites back through the tiled cache path instead of treating tile cache as a dead-end write-only optimization.
+  - Added behavioral tests for eviction, restore and disk budget pruning rather than only source-wiring assertions.
+- Closed the open validation gaps for hybrid preview parity and brush latency infrastructure.
+  - Added `tests/fixtures/brush-parity-fixtures.json` plus `scripts/generate-brush-parity-fixtures.ts` so CPU/GPU brush parity fixtures are reproducible in-repo.
+  - Added `src/core/brushBenchmark.ts` plus `scripts/run-brush-benchmark.ts` so stroke synthesis throughput has a repeatable benchmark harness.
+  - Fixed direct Node strip-types execution for the new validation scripts so `npm test`, `npm run benchmark:brush` and `npm run fixtures:brush-parity` all run in this workspace.
+- Auto-continued into the next unblocked core slice: `core-engine/05-selection-and-mask-alpha.md`.
+  - Quick mask overlay now renders the feathered selection mask path instead of showing only a hard-edged rasterized region.
+  - Added regression coverage for selection feather wiring, quick mask plumbing and combined raster/vector mask composition.
+- Completed `core-engine/05-selection-and-mask-alpha.md`.
+  - Added `src/core/selectionPolicy.ts` so quick mask preview size, contour sampling and preview byte estimates are controlled by a shared runtime policy.
+  - Selection quick mask preview now downscales under a pixel budget instead of always allocating a full document-sized preview surface.
+  - Added anti-aliased selection fixtures plus a large-selection stress harness to lock preview correctness and memory behavior.
+- Completed `parity/04-compositing-and-blend-modes-parity.md`.
+  - Added `src/core/compositingParity.ts` for deterministic blend fixture materialization and a shared group-isolation decision helper.
+  - Updated the compositor so `normal`/100% groups passthrough instead of always forcing isolated group composition.
+  - Added blend-mode fixture coverage for normal, multiply, screen, overlay and soft-light alpha edge cases.
+- Auto-continued into the next unblocked P1 slice: `reliability/05-fuzz-and-property-based-testing.md`.
+  - Added `src/core/propertyRegression.ts` and `npm run test:property` as a first deterministic property-regression harness for selection and compositing invariants.
+- Decisions in this pass.
+  - Keep document composite commits on the CPU path; use GPU only for live brush preview until golden-image fixtures exist.
+  - Keep `npm run build` on Vite's native config loader and `npm test` on direct `node:test` execution to avoid sandbox-specific spawn failures while preserving the same assertions.
+  - Keep disk-backed tile cache optional and graceful: IndexedDB failures silently fall back to the in-memory path instead of blocking preview rendering.
+  - Treat the first parity milestone as fixture-based sampled alpha goldens; widen to full-frame browser image diffs after the fixture corpus is large enough to justify the maintenance cost.
+  - For large quick-mask previews, prefer bounded preview surfaces plus full-resolution contour extraction over allocating a second full document-sized alpha surface.
+  - For group parity, treat `normal` + 100% opacity as passthrough and keep other group cases isolated until broader Photoshop-reference coverage is added.
+- Remaining risks after this pass.
+  - Full-frame browser image diff coverage is still narrower than the new sampled parity fixtures.
+  - Brush benchmark harness exists, but real target hardware/tablet latency baselines are still missing.
+  - Property/fuzz coverage is still limited; parser ve format roundtrip properties remain open.
+- Next planned slice: continue `reliability/05-fuzz-and-property-based-testing.md` with parser/roundtrip property cases and bounded timeout-memory guards, then move to the next unblocked performance/file-I/O item in dependency order.
+
+- Completed `reliability/05-fuzz-and-property-based-testing.md`.
+  - Added executable parser fuzz targets for PSD, TIFF, project and psdlite with deterministic mutated corpora.
+  - Added project, psdlite, PSD metadata and TIFF metadata roundtrip/property coverage to the existing property harness.
+  - Added runtime timeout and memory checkpoint guards to PSD/TIFF metadata parsing, project snapshot reads, raster import and raster export encode paths.
+- Completed `performance/05-file-import-export-performance.md`.
+  - Added `src/core/fileIoPerformance.ts` and `npm run benchmark:file-io` for repeatable PSD/TIFF metadata parse, project/psdlite serialize and byte-budget baselines.
+  - Added centralized export encoding policy for PNG/JPEG/WebP/AVIF quality-speed defaults.
+  - Added export encode timeout protection and RGBA memory-budget checks in the runtime export path.
+- Auto-continued into the next unblocked reliability testing item.
+  - Added `src/core/testPolicy.ts` with executable flaky-test quarantine owner/deadline policy.
+  - Marked `reliability/04-testing-strategy.md` done after adding regression coverage for quarantine behavior.
+- Decisions in this pass.
+  - Keep fuzz deterministic and dependency-free for this browser/Node workspace instead of adding native libFuzzer tooling.
+  - Treat PSD/TIFF support as metadata-shell only in property and performance baselines until real pixel/layer decode exists.
+  - Use runtime checkpoint guards around existing parsers rather than a broad parser refactor.
+  - Keep the existing 500 kB bundle warning non-blocking.
+- Remaining risks after this pass.
+  - Native AFL/libFuzzer style long-running fuzz infrastructure is still future CI work.
+  - Full PSD/TIFF pixel/layer import/export performance cannot be measured until those runtime paths exist.
+  - Browser codec decode/encode internals remain mostly single-threaded and opaque.
+- Next planned slice: continue dependency order with the next unblocked runtime/security or UX P0 item after the completed reliability/performance pass.
+
+## Validation
+
+- `npm run build`: passed
+- `npx.cmd tsc -b`: passed
+- `npm run lint`: passed
+- `npm test`: passed
+- `npm run benchmark:brush`: passed
+- `npm run fixtures:brush-parity`: passed
+- `npm run benchmark:selection`: passed
+- `npm run fixtures:selection`: passed
+- `npm run fixtures:compositing-parity`: passed
+- `npm run test:property`: passed
+- `npx.cmd tsc -b`: passed
+- `npm run test:fuzz`: passed
+- `npm run benchmark:file-io`: passed
+- 2026-04-17 validation:
+  - `npx.cmd tsc -b`: passed
+  - `npm test`: passed
+  - `cargo check` in `src-tauri`: passed

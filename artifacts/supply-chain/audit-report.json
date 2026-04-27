@@ -1,0 +1,50 @@
+{
+  "generatedAt": "2026-04-17T22:40:55.160Z",
+  "npm": {
+    "ecosystem": "npm",
+    "scanner": "npm-audit",
+    "available": true,
+    "summary": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "note": "npm audit executed against package-lock.json"
+  },
+  "cargo": {
+    "ecosystem": "cargo",
+    "scanner": "cargo-audit",
+    "available": false,
+    "summary": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "note": "cargo audit unavailable: Command failed: cargo audit --json"
+  },
+  "inventories": {
+    "npmPackages": 285,
+    "cargoDirectDependencies": 5
+  },
+  "gate": {
+    "releaseBlocked": false,
+    "updateChannelAllowed": false,
+    "reasons": [
+      "No known npm vulnerabilities in the audited dependency tree.",
+      "No known npm vulnerabilities in the audited dependency tree.",
+      "Cargo advisory scanner is not installed; Rust dependency advisories are not verified automatically yet.",
+      "Signed auto-update channel is not implemented; update delivery must stay manual."
+    ],
+    "rollbackRunbook": [
+      "Pause any proposed update rollout or release announcement.",
+      "Rebuild or reinstall from the last clean signed-off artifact.",
+      "Re-run dependency audit and smoke validation before re-publishing."
+    ]
+  }
+}

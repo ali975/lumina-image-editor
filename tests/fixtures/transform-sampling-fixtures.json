@@ -1,0 +1,461 @@
+[
+  {
+    "id": "nearest-checker-upscale",
+    "mode": "nearest",
+    "sourceWidth": 2,
+    "sourceHeight": 2,
+    "destinationWidth": 4,
+    "destinationHeight": 4,
+    "sourcePixels": [
+      0,
+      0,
+      0,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      0,
+      0,
+      0,
+      255
+    ],
+    "samplePoints": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 1
+      },
+      {
+        "x": 2,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 3
+      }
+    ],
+    "expected": {
+      "id": "nearest-checker-upscale",
+      "mode": "nearest",
+      "resolved": {
+        "mode": "nearest",
+        "imageSmoothingEnabled": false,
+        "imageSmoothingQuality": "low"
+      },
+      "resampledSurface": "cpu-rgba",
+      "dimensions": {
+        "sourceWidth": 2,
+        "sourceHeight": 2,
+        "destinationWidth": 4,
+        "destinationHeight": 4
+      },
+      "samples": [
+        {
+          "x": 0,
+          "y": 0,
+          "rgba": [
+            0,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "rgba": [
+            0,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "rgba": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "rgba": [
+            0,
+            0,
+            0,
+            255
+          ]
+        }
+      ],
+      "channelRange": {
+        "sourceMin": 0,
+        "sourceMax": 255,
+        "sampledMin": 0,
+        "sampledMax": 255
+      },
+      "ringingDetected": false
+    }
+  },
+  {
+    "id": "bilinear-gradient-upscale",
+    "mode": "bilinear",
+    "sourceWidth": 2,
+    "sourceHeight": 2,
+    "destinationWidth": 4,
+    "destinationHeight": 4,
+    "sourcePixels": [
+      0,
+      0,
+      0,
+      255,
+      64,
+      0,
+      128,
+      255,
+      128,
+      0,
+      64,
+      255,
+      255,
+      255,
+      255,
+      255
+    ],
+    "samplePoints": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 1
+      },
+      {
+        "x": 2,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      }
+    ],
+    "expected": {
+      "id": "bilinear-gradient-upscale",
+      "mode": "bilinear",
+      "resolved": {
+        "mode": "bilinear",
+        "imageSmoothingEnabled": true,
+        "imageSmoothingQuality": "high"
+      },
+      "resampledSurface": "cpu-rgba",
+      "dimensions": {
+        "sourceWidth": 2,
+        "sourceHeight": 2,
+        "destinationWidth": 4,
+        "destinationHeight": 4
+      },
+      "samples": [
+        {
+          "x": 0,
+          "y": 0,
+          "rgba": [
+            0,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "rgba": [
+            52,
+            16,
+            52,
+            255
+          ]
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "rgba": [
+            179,
+            143,
+            179,
+            255
+          ]
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "rgba": [
+            255,
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "channelRange": {
+        "sourceMin": 0,
+        "sourceMax": 255,
+        "sampledMin": 0,
+        "sampledMax": 255
+      },
+      "ringingDetected": false
+    }
+  },
+  {
+    "id": "bilinear-gradient-downscale",
+    "mode": "bilinear",
+    "sourceWidth": 2,
+    "sourceHeight": 2,
+    "destinationWidth": 1,
+    "destinationHeight": 1,
+    "sourcePixels": [
+      0,
+      0,
+      0,
+      255,
+      64,
+      0,
+      128,
+      255,
+      128,
+      0,
+      64,
+      255,
+      255,
+      255,
+      255,
+      255
+    ],
+    "samplePoints": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "expected": {
+      "id": "bilinear-gradient-downscale",
+      "mode": "bilinear",
+      "resolved": {
+        "mode": "bilinear",
+        "imageSmoothingEnabled": true,
+        "imageSmoothingQuality": "high"
+      },
+      "resampledSurface": "cpu-rgba",
+      "dimensions": {
+        "sourceWidth": 2,
+        "sourceHeight": 2,
+        "destinationWidth": 1,
+        "destinationHeight": 1
+      },
+      "samples": [
+        {
+          "x": 0,
+          "y": 0,
+          "rgba": [
+            112,
+            64,
+            112,
+            255
+          ]
+        }
+      ],
+      "channelRange": {
+        "sourceMin": 0,
+        "sourceMax": 255,
+        "sampledMin": 64,
+        "sampledMax": 112
+      },
+      "ringingDetected": false
+    }
+  },
+  {
+    "id": "bicubic-gradient-upscale",
+    "mode": "bicubic",
+    "sourceWidth": 2,
+    "sourceHeight": 2,
+    "destinationWidth": 4,
+    "destinationHeight": 4,
+    "sourcePixels": [
+      0,
+      0,
+      0,
+      255,
+      64,
+      0,
+      128,
+      255,
+      128,
+      0,
+      64,
+      255,
+      255,
+      255,
+      255,
+      255
+    ],
+    "samplePoints": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 1
+      },
+      {
+        "x": 2,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      }
+    ],
+    "expected": {
+      "id": "bicubic-gradient-upscale",
+      "mode": "bicubic",
+      "resolved": {
+        "mode": "bicubic",
+        "surface": "cpu-rgba"
+      },
+      "resampledSurface": "cpu-rgba",
+      "dimensions": {
+        "sourceWidth": 2,
+        "sourceHeight": 2,
+        "destinationWidth": 4,
+        "destinationHeight": 4
+      },
+      "samples": [
+        {
+          "x": 0,
+          "y": 0,
+          "rgba": [
+            0,
+            1,
+            0,
+            255
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "rgba": [
+            42,
+            11,
+            42,
+            255
+          ]
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "rgba": [
+            193,
+            162,
+            193,
+            255
+          ]
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "rgba": [
+            255,
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "channelRange": {
+        "sourceMin": 0,
+        "sourceMax": 255,
+        "sampledMin": 0,
+        "sampledMax": 255
+      },
+      "ringingDetected": false
+    }
+  },
+  {
+    "id": "lanczos3-gradient-downscale",
+    "mode": "lanczos3",
+    "sourceWidth": 2,
+    "sourceHeight": 2,
+    "destinationWidth": 1,
+    "destinationHeight": 1,
+    "sourcePixels": [
+      0,
+      0,
+      0,
+      255,
+      64,
+      0,
+      128,
+      255,
+      128,
+      0,
+      64,
+      255,
+      255,
+      255,
+      255,
+      255
+    ],
+    "samplePoints": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "expected": {
+      "id": "lanczos3-gradient-downscale",
+      "mode": "lanczos3",
+      "resolved": {
+        "mode": "lanczos3",
+        "surface": "cpu-rgba"
+      },
+      "resampledSurface": "cpu-rgba",
+      "dimensions": {
+        "sourceWidth": 2,
+        "sourceHeight": 2,
+        "destinationWidth": 1,
+        "destinationHeight": 1
+      },
+      "samples": [
+        {
+          "x": 0,
+          "y": 0,
+          "rgba": [
+            112,
+            64,
+            112,
+            255
+          ]
+        }
+      ],
+      "channelRange": {
+        "sourceMin": 0,
+        "sourceMax": 255,
+        "sampledMin": 64,
+        "sampledMax": 112
+      },
+      "ringingDetected": false
+    }
+  }
+]

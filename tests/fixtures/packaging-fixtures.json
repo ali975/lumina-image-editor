@@ -1,0 +1,59 @@
+[
+  {
+    "id": "windows-msi-individual",
+    "target": "msi",
+    "channel": "individual-stable",
+    "silentInstallRequested": true,
+    "expected": {
+      "id": "windows-msi-individual",
+      "target": "msi",
+      "platform": "windows",
+      "channel": "individual-stable",
+      "artifactImplemented": false,
+      "channelEnabled": true,
+      "updateMode": "manual-only",
+      "lts": false,
+      "silentInstallDocumented": true,
+      "enterpriseLicenseRuntime": "not-implemented",
+      "releaseReady": false
+    }
+  },
+  {
+    "id": "macos-pkg-enterprise-lts",
+    "target": "pkg",
+    "channel": "enterprise-lts",
+    "silentInstallRequested": true,
+    "expected": {
+      "id": "macos-pkg-enterprise-lts",
+      "target": "pkg",
+      "platform": "macos",
+      "channel": "enterprise-lts",
+      "artifactImplemented": false,
+      "channelEnabled": false,
+      "updateMode": "manual-only",
+      "lts": true,
+      "silentInstallDocumented": true,
+      "enterpriseLicenseRuntime": "not-implemented",
+      "releaseReady": false
+    }
+  },
+  {
+    "id": "linux-appimage-no-silent",
+    "target": "appimage",
+    "channel": "individual-stable",
+    "silentInstallRequested": false,
+    "expected": {
+      "id": "linux-appimage-no-silent",
+      "target": "appimage",
+      "platform": "linux",
+      "channel": "individual-stable",
+      "artifactImplemented": false,
+      "channelEnabled": true,
+      "updateMode": "manual-only",
+      "lts": false,
+      "silentInstallDocumented": true,
+      "enterpriseLicenseRuntime": "not-implemented",
+      "releaseReady": false
+    }
+  }
+]

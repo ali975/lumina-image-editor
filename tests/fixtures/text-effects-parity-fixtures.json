@@ -1,0 +1,96 @@
+[
+  {
+    "id": "supported-shadow-stroke-with-local-font",
+    "requestedFontFamily": "Segoe UI",
+    "effects": [
+      "drop-shadow",
+      "stroke"
+    ],
+    "rasterizeText": false,
+    "expected": {
+      "id": "supported-shadow-stroke-with-local-font",
+      "effectOrder": [
+        "base-pixels-or-vector",
+        "layer-mask",
+        "vector-mask",
+        "drop-shadow",
+        "layer-source",
+        "stroke",
+        "opacity-and-blend"
+      ],
+      "fontResolution": {
+        "requestedFamily": "Segoe UI",
+        "fontFamily": "Segoe UI",
+        "cssFontFamily": "\"Segoe UI\", \"Inter\", \"Arial\", sans-serif",
+        "source": "system-or-local",
+        "licenseStatus": "user-or-system-provided",
+        "warnings": []
+      },
+      "effects": [
+        {
+          "effect": "drop-shadow",
+          "supported": true,
+          "userMessage": "drop-shadow is rendered by the current layer effects pipeline."
+        },
+        {
+          "effect": "stroke",
+          "supported": true,
+          "userMessage": "stroke is rendered by the current layer effects pipeline."
+        }
+      ],
+      "rasterizeAftermath": {
+        "rasterizeText": false,
+        "editableTextPreserved": true,
+        "vectorTextPreserved": true,
+        "pixelAppearancePreserved": true,
+        "userMessage": "Editable text remains editable until the explicit rasterize command is used."
+      },
+      "psdTextImport": "metadata-only-no-native-editable-text"
+    }
+  },
+  {
+    "id": "unsupported-bevel-and-rasterize-aftermath",
+    "requestedFontFamily": "@font-face { font-family: Remote; }",
+    "effects": [
+      "bevel"
+    ],
+    "rasterizeText": true,
+    "expected": {
+      "id": "unsupported-bevel-and-rasterize-aftermath",
+      "effectOrder": [
+        "base-pixels-or-vector",
+        "layer-mask",
+        "vector-mask",
+        "drop-shadow",
+        "layer-source",
+        "stroke",
+        "opacity-and-blend"
+      ],
+      "fontResolution": {
+        "requestedFamily": "@font-face { font-family: Remote; }",
+        "fontFamily": "Inter",
+        "cssFontFamily": "\"Inter\", \"Segoe UI\", \"Arial\", sans-serif",
+        "source": "substituted-default",
+        "licenseStatus": "user-or-system-provided",
+        "warnings": [
+          "Font family contained unsupported font-loading syntax; substituted the default local/system fallback."
+        ]
+      },
+      "effects": [
+        {
+          "effect": "bevel",
+          "supported": false,
+          "userMessage": "bevel is not implemented yet and must not be advertised as Photoshop-compatible."
+        }
+      ],
+      "rasterizeAftermath": {
+        "rasterizeText": true,
+        "editableTextPreserved": false,
+        "vectorTextPreserved": false,
+        "pixelAppearancePreserved": true,
+        "userMessage": "Rasterize Text Layer preserves the current pixel appearance but converts editable text into a raster layer."
+      },
+      "psdTextImport": "metadata-only-no-native-editable-text"
+    }
+  }
+]

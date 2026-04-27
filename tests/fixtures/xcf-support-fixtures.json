@@ -1,0 +1,44 @@
+[
+  {
+    "id": "xcf-extension-reject",
+    "fileName": "layered-artwork.xcf",
+    "mimeType": "application/x-xcf",
+    "fileSize": 131072,
+    "expected": {
+      "id": "xcf-extension-reject",
+      "support": "unsupported",
+      "workflow": "unsupported",
+      "canImport": false,
+      "canExport": false,
+      "priority": "P2-optional",
+      "plannedFeatureSubsetCount": 4,
+      "unsupportedFeatureCount": 4,
+      "openLicensedCorpusSourceCount": 3,
+      "resolvedMessage": "XCF is not supported in this alpha. Export a flattened PNG/WebP from GIMP or keep the source .xcf in GIMP until native XCF work is explicitly implemented.",
+      "wouldBeRejectedBeforeParse": true,
+      "matrixMessageIncludesXcf": true,
+      "filenameResolvesAsXcf": true
+    }
+  },
+  {
+    "id": "xcf-large-still-bounded",
+    "fileName": "large-composition.xcf",
+    "mimeType": "application/octet-stream",
+    "fileSize": 536870912,
+    "expected": {
+      "id": "xcf-large-still-bounded",
+      "support": "unsupported",
+      "workflow": "unsupported",
+      "canImport": false,
+      "canExport": false,
+      "priority": "P2-optional",
+      "plannedFeatureSubsetCount": 4,
+      "unsupportedFeatureCount": 4,
+      "openLicensedCorpusSourceCount": 3,
+      "resolvedMessage": "XCF is not supported in this alpha. Export a flattened PNG/WebP from GIMP or keep the source .xcf in GIMP until native XCF work is explicitly implemented.",
+      "wouldBeRejectedBeforeParse": true,
+      "matrixMessageIncludesXcf": true,
+      "filenameResolvesAsXcf": true
+    }
+  }
+]

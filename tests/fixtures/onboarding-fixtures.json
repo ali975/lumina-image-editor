@@ -1,0 +1,67 @@
+[
+  {
+    "id": "photoshop-first-run-toolbar-tip",
+    "presetId": "photoshop",
+    "state": {
+      "wizardCompleted": true,
+      "selectedKeyboardLayout": "photoshop",
+      "dismissedCoachMarks": []
+    },
+    "context": {
+      "activeTool": "move",
+      "colorPanelOpen": true,
+      "workspacePersisted": false,
+      "shortcutsPersisted": false
+    },
+    "expected": {
+      "id": "photoshop-first-run-toolbar-tip",
+      "selectedKeyboardLayout": "photoshop",
+      "validation": {
+        "passed": true,
+        "failures": []
+      },
+      "shortcutCount": 20,
+      "coachMark": {
+        "id": "toolbar-shortcuts",
+        "title": "Keyboard layout is live",
+        "message": "Tool keys now follow the Photoshop-like preset. Open the shortcut overlay to edit or inspect conflicts.",
+        "actionLabel": "Open shortcuts",
+        "target": "toolbar"
+      }
+    }
+  },
+  {
+    "id": "gimp-brush-color-panel-tip",
+    "presetId": "gimp",
+    "state": {
+      "wizardCompleted": true,
+      "selectedKeyboardLayout": "gimp",
+      "dismissedCoachMarks": [
+        "toolbar-shortcuts",
+        "workspace-presets"
+      ]
+    },
+    "context": {
+      "activeTool": "brush",
+      "colorPanelOpen": false,
+      "workspacePersisted": true,
+      "shortcutsPersisted": true
+    },
+    "expected": {
+      "id": "gimp-brush-color-panel-tip",
+      "selectedKeyboardLayout": "gimp",
+      "validation": {
+        "passed": true,
+        "failures": []
+      },
+      "shortcutCount": 20,
+      "coachMark": {
+        "id": "color-panel",
+        "title": "Brush color stays in the Color panel",
+        "message": "Open the Color panel from the toolbar swatches when you need to swap foreground/background or edit channels precisely.",
+        "actionLabel": "Open color panel",
+        "target": "panels"
+      }
+    }
+  }
+]

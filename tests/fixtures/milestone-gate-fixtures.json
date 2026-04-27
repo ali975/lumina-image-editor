@@ -1,0 +1,56 @@
+[
+  {
+    "id": "mvp-ready-with-p1-budget",
+    "input": {
+      "milestone": "mvp",
+      "openP0": 0,
+      "openP1": 3,
+      "minimumCiPassed": true,
+      "benchmarkReportPublished": true,
+      "releaseGateReady": false,
+      "scopeFreezeExceptionApproved": false
+    },
+    "expected": {
+      "id": "mvp-ready-with-p1-budget",
+      "milestone": "mvp",
+      "passed": true,
+      "blockers": [],
+      "scopeFreeze": "P0 fixes and explicitly approved MVP usability fixes only.",
+      "requiredCommands": [
+        "npm run ci:minimum",
+        "npm run benchmark:nightly",
+        "npm run benchmark:publish",
+        "npm run release:gate"
+      ]
+    }
+  },
+  {
+    "id": "ga-blocked-by-release-and-p1",
+    "input": {
+      "milestone": "ga",
+      "openP0": 0,
+      "openP1": 1,
+      "minimumCiPassed": true,
+      "benchmarkReportPublished": true,
+      "releaseGateReady": false,
+      "scopeFreezeExceptionApproved": false
+    },
+    "expected": {
+      "id": "ga-blocked-by-release-and-p1",
+      "milestone": "ga",
+      "passed": false,
+      "blockers": [
+        "Open P1 count exceeds gate: 1",
+        "Signed release gate is not ready.",
+        "Scope-freeze exception is required for remaining open blocker work."
+      ],
+      "scopeFreeze": "Release blockers only; no feature scope expansion.",
+      "requiredCommands": [
+        "npm run ci:minimum",
+        "npm run benchmark:nightly",
+        "npm run benchmark:publish",
+        "npm run release:gate"
+      ]
+    }
+  }
+]

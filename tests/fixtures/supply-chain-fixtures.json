@@ -1,0 +1,86 @@
+[
+  {
+    "id": "clean-audit",
+    "summary": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "expected": {
+      "id": "clean-audit",
+      "releaseBlocked": false,
+      "reasons": [
+        "No known npm vulnerabilities in the audited dependency tree."
+      ],
+      "summary": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "signedUpdateState": "required-before-auto-update-channel-exists",
+      "rollbackPlan": "manual-reinstall-until-signed-update-channel-exists"
+    }
+  },
+  {
+    "id": "moderate-warning",
+    "summary": {
+      "info": 0,
+      "low": 0,
+      "moderate": 2,
+      "high": 0,
+      "critical": 0,
+      "total": 2
+    },
+    "expected": {
+      "id": "moderate-warning",
+      "releaseBlocked": false,
+      "reasons": [
+        "Moderate vulnerabilities require follow-up: 2"
+      ],
+      "summary": {
+        "info": 0,
+        "low": 0,
+        "moderate": 2,
+        "high": 0,
+        "critical": 0,
+        "total": 2
+      },
+      "signedUpdateState": "required-before-auto-update-channel-exists",
+      "rollbackPlan": "manual-reinstall-until-signed-update-channel-exists"
+    }
+  },
+  {
+    "id": "high-blocker",
+    "summary": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 1,
+      "critical": 0,
+      "total": 1
+    },
+    "expected": {
+      "id": "high-blocker",
+      "releaseBlocked": true,
+      "reasons": [
+        "High vulnerabilities present: 1"
+      ],
+      "summary": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 1,
+        "critical": 0,
+        "total": 1
+      },
+      "signedUpdateState": "required-before-auto-update-channel-exists",
+      "rollbackPlan": "manual-reinstall-until-signed-update-channel-exists"
+    }
+  }
+]

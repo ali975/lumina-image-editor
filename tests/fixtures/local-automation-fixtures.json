@@ -1,0 +1,52 @@
+[
+  {
+    "id": "background-removal-no-model",
+    "feature": "background-removal",
+    "modelPackPresent": false,
+    "userOptedIn": false,
+    "expected": {
+      "id": "background-removal-no-model",
+      "feature": "background-removal",
+      "support": "disabled",
+      "optInRequired": true,
+      "bundledModelBytes": 0,
+      "gracefulFallback": "manual editing fallback; no model is loaded",
+      "generatedContentLabel": "suggestion-required"
+    }
+  },
+  {
+    "id": "generative-fill-no-provider",
+    "feature": "generative-fill",
+    "modelPackPresent": false,
+    "userOptedIn": false,
+    "expected": {
+      "id": "generative-fill-no-provider",
+      "feature": "generative-fill",
+      "support": "disabled",
+      "optInRequired": true,
+      "bundledModelBytes": 0,
+      "gracefulFallback": "manual editing fallback; no model is loaded",
+      "generatedContentLabel": "suggestion-required"
+    }
+  },
+  {
+    "id": "action-recorder-supported",
+    "feature": "action-recorder",
+    "expected": {
+      "id": "action-recorder-supported",
+      "feature": "action-recorder",
+      "support": "supported",
+      "scope": "records committed editor command names in-session"
+    }
+  },
+  {
+    "id": "scripting-disabled",
+    "feature": "scripting",
+    "expected": {
+      "id": "scripting-disabled",
+      "feature": "scripting",
+      "support": "disabled",
+      "scope": "third-party script execution is blocked by plugin security policy"
+    }
+  }
+]

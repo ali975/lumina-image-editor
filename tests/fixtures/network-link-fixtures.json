@@ -1,0 +1,114 @@
+[
+  {
+    "id": "public-https",
+    "url": "https://tauri.app/security/",
+    "expected": {
+      "id": "public-https",
+      "url": "https://tauri.app/security/",
+      "allowed": true,
+      "normalizedUrl": "https://tauri.app/security/",
+      "sanitizedUrl": "https://tauri.app/security/",
+      "failure": null,
+      "userMessage": "External links open in the system browser over HTTPS only; Lumina does not proxy user URLs.",
+      "proxyMode": "unsupported",
+      "openTarget": "system-browser-only",
+      "tlsPinning": "not-applicable-without-embedded-http-client"
+    }
+  },
+  {
+    "id": "public-https-sanitized",
+    "url": "https://docs.example.com/path?token=secret#frag",
+    "expected": {
+      "id": "public-https-sanitized",
+      "url": "https://docs.example.com/path?token=secret#frag",
+      "allowed": true,
+      "normalizedUrl": "https://docs.example.com/path?token=secret#frag",
+      "sanitizedUrl": "https://docs.example.com/path",
+      "failure": null,
+      "userMessage": "External links open in the system browser over HTTPS only; Lumina does not proxy user URLs.",
+      "proxyMode": "unsupported",
+      "openTarget": "system-browser-only",
+      "tlsPinning": "not-applicable-without-embedded-http-client"
+    }
+  },
+  {
+    "id": "blocked-http-downgrade",
+    "url": "http://docs.example.com/help",
+    "expected": {
+      "id": "blocked-http-downgrade",
+      "url": "http://docs.example.com/help",
+      "allowed": false,
+      "normalizedUrl": null,
+      "sanitizedUrl": "http://docs.example.com/help",
+      "failure": "insecure-scheme",
+      "userMessage": "External links must use HTTPS. HTTP and custom schemes are blocked.",
+      "proxyMode": "unsupported",
+      "openTarget": "system-browser-only",
+      "tlsPinning": "not-applicable-without-embedded-http-client"
+    }
+  },
+  {
+    "id": "blocked-javascript-scheme",
+    "url": "javascript:alert(1)",
+    "expected": {
+      "id": "blocked-javascript-scheme",
+      "url": "javascript:alert(1)",
+      "allowed": false,
+      "normalizedUrl": null,
+      "sanitizedUrl": "javascript:alert(1)",
+      "failure": "insecure-scheme",
+      "userMessage": "External links must use HTTPS. HTTP and custom schemes are blocked.",
+      "proxyMode": "unsupported",
+      "openTarget": "system-browser-only",
+      "tlsPinning": "not-applicable-without-embedded-http-client"
+    }
+  },
+  {
+    "id": "blocked-credentials",
+    "url": "https://user:pass@example.com/secure",
+    "expected": {
+      "id": "blocked-credentials",
+      "url": "https://user:pass@example.com/secure",
+      "allowed": false,
+      "normalizedUrl": null,
+      "sanitizedUrl": "https://example.com/secure",
+      "failure": "embedded-credentials",
+      "userMessage": "External links cannot include embedded usernames or passwords.",
+      "proxyMode": "unsupported",
+      "openTarget": "system-browser-only",
+      "tlsPinning": "not-applicable-without-embedded-http-client"
+    }
+  },
+  {
+    "id": "blocked-localhost",
+    "url": "https://localhost:3000/dashboard",
+    "expected": {
+      "id": "blocked-localhost",
+      "url": "https://localhost:3000/dashboard",
+      "allowed": false,
+      "normalizedUrl": null,
+      "sanitizedUrl": "https://localhost:3000/dashboard",
+      "failure": "loopback-host",
+      "userMessage": "External links cannot target localhost or loopback hosts.",
+      "proxyMode": "unsupported",
+      "openTarget": "system-browser-only",
+      "tlsPinning": "not-applicable-without-embedded-http-client"
+    }
+  },
+  {
+    "id": "blocked-private-ip",
+    "url": "https://192.168.1.22/admin",
+    "expected": {
+      "id": "blocked-private-ip",
+      "url": "https://192.168.1.22/admin",
+      "allowed": false,
+      "normalizedUrl": null,
+      "sanitizedUrl": "https://192.168.1.22/admin",
+      "failure": "private-ip",
+      "userMessage": "External links cannot target private or link-local IP addresses.",
+      "proxyMode": "unsupported",
+      "openTarget": "system-browser-only",
+      "tlsPinning": "not-applicable-without-embedded-http-client"
+    }
+  }
+]

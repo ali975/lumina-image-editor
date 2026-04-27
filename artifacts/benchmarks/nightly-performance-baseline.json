@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2026-04-17T17:40:10.633Z",
+  "suite": "nightly-performance-baseline",
+  "benchmarks": [
+    {
+      "label": "brush",
+      "durationMs": 329
+    },
+    {
+      "label": "selection",
+      "durationMs": 334
+    },
+    {
+      "label": "file-io",
+      "durationMs": 367
+    },
+    {
+      "label": "transform-sampling",
+      "durationMs": 319
+    },
+    {
+      "label": "panel",
+      "durationMs": 317
+    }
+  ]
+}

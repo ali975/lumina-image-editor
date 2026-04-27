@@ -1,0 +1,190 @@
+{
+  "generatedAt": "2026-04-17T17:38:36.770Z",
+  "format": "lumina-workspace-inventory-v1",
+  "npm": [
+    {
+      "name": "@tauri-apps/api",
+      "requested": "^2.10.1",
+      "resolved": "2.10.1",
+      "scope": "runtime"
+    },
+    {
+      "name": "@tauri-apps/plugin-dialog",
+      "requested": "^2.6.0",
+      "resolved": "2.6.0",
+      "scope": "runtime"
+    },
+    {
+      "name": "@tauri-apps/plugin-fs",
+      "requested": "^2.4.5",
+      "resolved": "2.4.5",
+      "scope": "runtime"
+    },
+    {
+      "name": "@tauri-apps/plugin-opener",
+      "requested": "^2.5.3",
+      "resolved": "2.5.3",
+      "scope": "runtime"
+    },
+    {
+      "name": "clsx",
+      "requested": "^2.1.1",
+      "resolved": "2.1.1",
+      "scope": "runtime"
+    },
+    {
+      "name": "lucide-react",
+      "requested": "^1.7.0",
+      "resolved": "1.7.0",
+      "scope": "runtime"
+    },
+    {
+      "name": "react",
+      "requested": "^19.2.4",
+      "resolved": "19.2.4",
+      "scope": "runtime"
+    },
+    {
+      "name": "react-dom",
+      "requested": "^19.2.4",
+      "resolved": "19.2.4",
+      "scope": "runtime"
+    },
+    {
+      "name": "tailwind-merge",
+      "requested": "^3.5.0",
+      "resolved": "3.5.0",
+      "scope": "runtime"
+    },
+    {
+      "name": "zustand",
+      "requested": "^5.0.12",
+      "resolved": "5.0.12",
+      "scope": "runtime"
+    },
+    {
+      "name": "@eslint/js",
+      "requested": "^9.39.4",
+      "resolved": "9.39.4",
+      "scope": "development"
+    },
+    {
+      "name": "@tauri-apps/cli",
+      "requested": "^2.0.0",
+      "resolved": "2.10.1",
+      "scope": "development"
+    },
+    {
+      "name": "@types/node",
+      "requested": "^24.12.0",
+      "resolved": "24.12.0",
+      "scope": "development"
+    },
+    {
+      "name": "@types/react",
+      "requested": "^19.2.14",
+      "resolved": "19.2.14",
+      "scope": "development"
+    },
+    {
+      "name": "@types/react-dom",
+      "requested": "^19.2.3",
+      "resolved": "19.2.3",
+      "scope": "development"
+    },
+    {
+      "name": "@vitejs/plugin-react",
+      "requested": "^6.0.1",
+      "resolved": "6.0.1",
+      "scope": "development"
+    },
+    {
+      "name": "autoprefixer",
+      "requested": "^10.4.27",
+      "resolved": "10.4.27",
+      "scope": "development"
+    },
+    {
+      "name": "eslint",
+      "requested": "^9.39.4",
+      "resolved": "9.39.4",
+      "scope": "development"
+    },
+    {
+      "name": "eslint-plugin-react-hooks",
+      "requested": "^7.0.1",
+      "resolved": "7.0.1",
+      "scope": "development"
+    },
+    {
+      "name": "eslint-plugin-react-refresh",
+      "requested": "^0.5.2",
+      "resolved": "0.5.2",
+      "scope": "development"
+    },
+    {
+      "name": "globals",
+      "requested": "^17.4.0",
+      "resolved": "17.4.0",
+      "scope": "development"
+    },
+    {
+      "name": "postcss",
+      "requested": "^8.5.8",
+      "resolved": "8.5.8",
+      "scope": "development"
+    },
+    {
+      "name": "tailwindcss",
+      "requested": "^3.4.19",
+      "resolved": "3.4.19",
+      "scope": "development"
+    },
+    {
+      "name": "typescript",
+      "requested": "~5.9.3",
+      "resolved": "5.9.3",
+      "scope": "development"
+    },
+    {
+      "name": "typescript-eslint",
+      "requested": "^8.57.0",
+      "resolved": "8.57.2",
+      "scope": "development"
+    },
+    {
+      "name": "vite",
+      "requested": "^8.0.8",
+      "resolved": "8.0.8",
+      "scope": "development"
+    }
+  ],
+  "cargo": [
+    {
+      "name": "lumina-shell",
+      "version": "0.1.0",
+      "dependencies": [
+        {
+          "name": "tauri",
+          "req": "^2"
+        },
+        {
+          "name": "tauri-plugin-dialog",
+          "req": "^2"
+        },
+        {
+          "name": "tauri-plugin-fs",
+          "req": "^2"
+        },
+        {
+          "name": "tauri-plugin-opener",
+          "req": "^2.5.3"
+        },
+        {
+          "name": "tauri-build",
+          "req": "^2"
+        }
+      ]
+    }
+  ]
+}

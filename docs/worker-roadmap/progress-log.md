@@ -1,0 +1,103 @@
+# Progress Log
+
+## 2026-03-28
+
+- Roadmap tarandi ve aktif uygulama sirasi `01-alpha-track` olarak secildi.
+- Varsayim: Bu turda alpha icin en yuksek degerli eksikler `canvas layer marquee selection`, `multi-select bounding box`, `crop commit/cancel` olarak ele alinacak.
+- Tamamlandi: Layer panel icin multi-select, range select, bulk visibility/lock/appearance/delete ve bulk move temeli eklendi.
+- Tamamlandi: Canvas tarafinda secili birden fazla layer icin ortak bounding box overlay eklendi.
+- Tamamlandi: Canvas layer marquee selection, crop preview + apply/cancel akisi, Enter/Escape crop kisayollari ve text tool commit/cancel polish eklendi.
+- Tamamlandi: Multi-select icin ortak transform handles ve coklu resize preview/commit akisi eklendi.
+- Tamamlandi: `02-rendering-compositor` icin ilk gercek compositor gecisi yapildi; canvas tabanli composite/export hattina blend mode, group composite, mask, clipping ve adjustment pass mantigi baglandi.
+- Varsayim: SVG export bu asamada vektor sahne yerine compositor cikisini embed eden bir wrapper olarak tutuldu; bu secim export goruntusunu compositor sonucu ile ayni tutmak icin yapildi.
+- Tamamlandi: `03-selection-mask-pipeline` icin selection combine mode (`replace/add/subtract/intersect`) eklendi; marquee secim akisi artik mevcut secimle kompozit calisiyor.
+- Acik is: Canvas preview halen agirlikli olarak DOM scene preview kullaniyor; compositor bridge sonraki asamada canli preview'a da baglanacak.
+- Tamamlandi: `03-selection-mask-pipeline` icin quick mask, selection expand/contract, mask-from-selection ve selection-from-mask komutlari eklendi.
+- Tamamlandi: `04-tools-paint-retouch` icin gradient fill engine aktif edildi; raster layer artik belge verisi icinde gradient kaydi tutuyor ve bu preview/export'a yansiyor.
+- Tamamlandi: `05-text-vector-shape` icin point/box text, tracking/leading/alignment, shape primitive secimi ve canvas'ta shape creation akisi eklendi.
+- Tamamlandi: `06-adjustments-effects-color` icin layer effects veri modeli, drop shadow/stroke render ve eyedropper iyilestirmesi eklendi.
+- Tamamlandi: `07-file-io-format-compat` icin proje format migrasyonu, export format genislemesi (PNG/JPEG/WebP/SVG), error handling ve export preset butonlari eklendi.
+- Tamamlandi: `08-performance-native-windows` icin desktop bridge abstraction, shell bilgisi ve frame/memory/tile metrikleri eklendi.
+- Tamamlandi: `09-ecosystem-automation-ai` icin action recorder, batch export runner, plugin API surface ve AI hook abstraction dosyalari eklendi.
+- Acik is: Clone/healing/history brush, vector mask/pen path, levels/LUT, PSD-lite import, tile invalidation ve native packaging zinciri halen eksik.
+- Tamamlandi: Canli canvas artik compositor-backed preview kullaniyor; stage ana goruntusu DOM layer taklidi yerine gercek composite sonucundan uretiliyor.
+- Tamamlandi: Clone, healing, blur, dodge ve history brush icin belgeye yazilan retouch stroke modeli, alt-click clone source ve compositor uygulama passi eklendi.
+- Tamamlandi: Pen/path iskeleti, pending path preview, path commit/cancel kisayollari ve aktif layer uzerine vector mask commit akisi eklendi.
+- Tamamlandi: Levels ve LUT preset alanlari adjustment pipeline'a eklendi; properties panelden ayarlanip compositor/export'a yansiyor.
+- Tamamlandi: PSD-lite kaydet/ac akisi, browser-native file dialog abstraction, tile invalidation metadata, large document mode ve Tauri Windows packaging iskeleti eklendi.
+- Tamamlandi: Compositor per-layer ve per-document cache ile artimli preview hattina tasindi; canvas artik blob URL + scaled preview kullanip onceki preview URL'lerini temizliyor.
+- Tamamlandi: Retouch motoru stroke interpolasyonu, daha iyi healing blend ve clone/history source davranisi ile guclendirildi.
+- Tamamlandi: Path veri modeli bezier handle mantigina yaklastirildi; shape boolean operation secimi ve text auto-fit davranisi eklendi.
+- Tamamlandi: AVIF export, SVG boyut fallback import ve Tauri package script/capability config yuzeyi eklendi.
+- Tamamlandi: Retouch commit sonrasi aktif raster layer artik destructive bake ile imageDataUrl tabanina duzlenebiliyor; bu stroke/retouch katmanlarini piksel tabanina indiriyor.
+- Tamamlandi: Active path/vector mask icin canvas ustunde anchor/handle drag edit akisi eklendi; path commit disinda dogrudan nokta duzenleme yapilabiliyor.
+- Tamamlandi: PSD header parse ile `.psd` dosyalari shell import olarak acilabiliyor; boyut, kanal, depth ve renk modu metadata'si belgeye tasiniyor.
+- Dogrulandi: `npm exec tauri info` calisti ve ortamda Rust/Cargo eksikligi netlestirildi.
+- Gercek blocker: `npm exec tauri build` Rust/Cargo bulunmadigi icin calismiyor; packaging bu ortamda buradan ileri gidemiyor.
+- Tamamlandi: Tauri packaging icin repo-ici setup zinciri eklendi; `build.rs`, Rust toolchain pin, native dialog/fs plugin baglari, icon pipeline ve `tauri:check`/`tauri:build` wrapper scriptleri projeye eklendi.
+- Tamamlandi: `npm run tauri:icons` ile Windows/NSIS icin gerekli icon dosyalari uretilip `tauri.conf.json` bundle icon yoluna baglandi.
+- Tamamlandi: `docs/windows-packaging-setup.md` ile eksik Rust/Cargo gereksinimi ve tam local setup/check akisi belgelendi.
+- Tamamlandi: PSD parser artik resolution ve layer/mask block varligi cikariyor; TIFF parser width/height/bit-depth/compression/resolution/page sayisi okuyup shell import olusturuyor.
+- Varsayim: TIFF ve PSD bu asamada tam raster decode yerine metadata-shell import olarak tutuldu; native codec stack olmadan repo icinde ilerlenebilen en guvenli zemin bu secimle kuruldu.
+- Dogrulandi: `npm run build`, `npm run lint`, `npm run tauri:icons` ve `npm exec tauri info` basarili.
+- Dogrulandi: `npm run tauri:build` repo-ici doctor akisiyla daha erken ve acik sekilde duruyor; `npm exec tauri build` ise halen yalnizca ortamda `cargo` bulunmadigi icin basarisiz.
+- Tamamlandi: Photoshop-parity refactor icin yeni uygulama pasi baslatildi; selection/hit test, move tool, lasso, eyedropper, color panel, zoom/pan, menu komutlari, layer panel aktif-layer netligi ve canvas render akisi yeniden duzenlendi.
+- Tamamlandi: Canvas artik blob URL yerine dogrudan compositor canvas preview kullaniyor; pointer move guncellemeleri requestAnimationFrame ile batchleniyor ve retouch bitimindeki pahali destructive bake kaldirildi.
+- Tamamlandi: Move tool secili layerlari koruyarak hedefleyebiliyor, secim kutusu tasima modu eklendi ve lasso artik serbest form polygon secimi uretiyor.
+- Tamamlandi: Eyedropper artik gorunen composite preview'dan renk ornekliyor; foreground/background renk akisi ve Color panel gercek store state'e baglandi.
+- Tamamlandi: Duplicate pen tool kaldirildi; AppShell, Toolbar, OptionsBar ve Canvas tek bir `pen` akisina indirildi.
+- Tamamlandi: Ust menu cubugu artik gercek komut acilir menulerine sahip; File/Edit/Image/Layer/Select/Filter/View/Window/Help basliklari store action'larina baglandi.
+- Dogrulandi: Bu refactor turu sonunda `npm run build` ve `npm run lint` tekrar basarili.
+- Tamamlandi: Selection sistemi shape-aware hale getirildi; marquee ve lasso artik `add/subtract/intersect` combine modlarini region tabanli boolean mantikla kaydediyor.
+- Tamamlandi: Move tool artik secim baglamini ayiriyor; secim icine tiklandiginda `selection move` ile `selected pixels move` farkli yollardan ilerliyor ve raster pixel move commit hatti eklendi.
+- Tamamlandi: Hit testing alpha-aware olacak sekilde iyilestirildi; raster layer'larda `imageDataUrl` uzerinden alpha sampling devreye girdi ve secim icinde hareket mantigi geometry yerine secim state'i ile uyumlu hale geldi.
+- Tamamlandi: Buyuk canvas davranisi icin interaction-aninda preview pixel butcesi dusuruldu; paint/retouch/move/pan akislari artik daha hafif compositor preview moduna geciyor.
+- Tamamlandi: Ust menu kapsami genisletildi; layer silme, layer bounds secimi, expand/contract, mask from selection, selection from mask, panel toggle ve ek export komutlari baglandi.
+- Dogrulandi: Bu ileri parity turu sonunda `npm run build` ve `npm run lint` yeniden basarili.
+- Tamamlandi: Combined selection region'lari icin contour extraction tabanli marching-ants benzeri secim siniri eklendi; secim geri bildirimi artik yalnizca bounds kutusuna dayanmiyor.
+- Tamamlandi: Selected-pixels move akisi guclendirildi; secilen raster icerik kaynak katmandan ayrilip bagimsiz `Floating Selection` raster layer olarak tasinabiliyor.
+- Tamamlandi: Procedural raster picking daha guvenilir hale geldi; strokes, retouches, gradients ve gorunur fill alanlari bitmap'e bake edilmeden de hit-test'e katiliyor.
+- Tamamlandi: Canvas preview scheduling daha da sikilastirildi; ayni anda ust uste binen compositor render'lari tek kuyruga indirildi.
+- Tamamlandi: Ust menu kapsami tekrar genisletildi; yeni belge, ek export formatlari, duplicate layer, yeni text/shape layer ve shortcuts overlay komutlari baglandi.
+- Dogrulandi: Bu son derinlestirme turu sonunda `npm run build` ve `npm run lint` yine basarili.
+- Tamamlandi: Selection contour extraction daha kararlı hale getirildi; komsu edge segment'leri birlestirilerek marching-ants yolu daha az parcalı ve daha tutarlı uretildi.
+- Tamamlandi: Floating selection workflow bir adim daha guclendirildi; source layer referansi tutuluyor ve `Anchor Floating Selection` ile secili icerik tekrar kaynak raster katmana merge edilebiliyor.
+- Tamamlandi: Cached per-layer alpha sampling compositor cache uzerinden hit-test'e baglandi; blur/heal/procedural gorunurluk icin picking daha guvenilir hale geldi.
+- Tamamlandi: Menu yuzeyi yine derinlestirildi; belge kapatma, secim komutlarinin Edit'e gelmesi ve floating selection anchor komutu eklendi.
+- Dogrulandi: Bu parity-hardening turu sonunda `npm run build` ve `npm run lint` tekrar basarili.
+- Tamamlandi: Selection contour extraction marching-squares benzeri zincir izleme ile keskinlestirildi; arbitrer combine region'lar icin marching-ants yolu daha az kirik ve daha tutarli uretilebiliyor.
+- Tamamlandi: Floating selection source kimligi editor/view/UI katmanlarina tasindi; Anchor Floating Selection artik Options Bar, Status Bar, Menu ve kisayol uzerinden ortak komutla calisiyor.
+- Tamamlandi: Preview performansi icin compositor cache tercihleri ayrildi; interaction sirasinda document cache devre disi kalirken layer cache korunup gereksiz rerender azaltildi.
+- Tamamlandi: Raster move ve isolated layer render akislari yeni `preferLayerCache` API'sine tasindi; cache davranisi artik compositor genelindeki kullanimla tutarli.
+- Dogrulandi: Bu kapatis turu sonunda `npm run build` ve `npm run lint` yeniden basarili.
+
+## 2026-03-29
+
+- Tamamlandi: Normal startup akisi demo/mock belge ile acilmayacak sekilde degistirildi; uygulama artik bos state + start screen ile geliyor ve yeni belge gercek bos arka plan + tam-tuval raster layer ile olusuyor.
+- Tamamlandi: Brush ve eraser pointer guncellemeleri icin tam state clone yerine hafif session mutation yoluna gecildi; stroke sampling dogrudan cursor hattini izleyen interpolasyon ile yeniden kuruldu.
+- Tamamlandi: Eyedropper sampling preview-scale aware hale getirildi; sag color panel statik mock gradient yerine foreground/background hedefi, SV alanı, hue slider ve swatch akisi olan gercek renk yuzeyine donusturuldu.
+- Tamamlandi: Magic Wand dikdortgen marquee fallback'inden cikarildi; gorunen composite uzerinde color-based contiguous flood-fill secim uretilip contour polygon secime cevryor.
+- Tamamlandi: Text placement ve on-canvas editor hizasi duzeltildi; yeni text layer tiklanan noktaya anchor aliyor ve double-click ile mevcut text layer dogrudan canvas ustunde editlenebiliyor.
+- Tamamlandi: Move behavior secim/pixel drag cakismalarini azaltacak sekilde sertlestirildi; floating selection ve secim ici katman hedefleme daha ongorulebilir hale getirildi.
+- Tamamlandi: Pen/path workflow tekil hale getirildi; rectangle tool options icinden duplicate `Path` secenegi kaldirildi ve path olusturma Pen uzerinde toplandi.
+- Tamamlandi: Menu bar dropdown davranisi tekrar yazildi; dis klik ile kapanma, acik menude hover ile gecis ve gercek komut tetikleme akisi eklendi.
+- Tamamlandi: Tauri wrapper script Windows `npm.cmd` spawn davranisi icin duzeltildi; repo-ici `tauri:check` ve `tauri:build` komutlari artik dogru cikis kodu ile calisiyor.
+- Dogrulandi: `npm install`, `npm run build`, `npm run lint`, `npm run tauri:check`, `npm exec tauri info` ve `npm run tauri:build` bu tur sonunda basarili.
+- Tamamlandi: Pointer-to-document mapping tek stage-rect tabanli akisa cekildi; cursor preview, paint/erase stroke placement, selection path'i ve text placement ayni koordinat donusumunu paylasiyor.
+- Tamamlandi: Zoom anchor hesaplari imlecin altindaki belge noktasina sabitlendi; zoom/pan sonrasi araclarin ayri offset ile davranmasina neden olan bias azaltildi.
+- Tamamlandi: Paint/retouch/lasso hot path'i yeniden hafifletildi; pointer move sirasinda array kopyalama ve gereksiz tum-dokuman sync maliyeti dusuruldu.
+- Tamamlandi: Live stroke/lasso preview compositor rerender'inden ayrildi; secim contour/quick-mask memo'lari yalnizca secim degistiginde hesaplanacak sekilde daraltildi.
+- Dogrulandi: Koordinat/performance kok neden turu sonunda `npm run build` ve `npm run lint` tekrar basarili.
+- Tamamlandi: Hand tool pan davranisi screen-space delta uzerine tasindi ve stage transform transition'i kaldirildi; uzun drag sirasinda hissedilen magnet/snap benzeri cekme temizlendi.
+- Tamamlandi: Move tool aktif layer-oncelikli olacak sekilde sadeleştirildi; rastgele selection/pixel-context hedefleme yerine guvenilir active-layer movement tercih edildi, floating selection layer davranisi korundu.
+- Tamamlandi: Menu, kisayol ve tuval zoom davranisi ortak cursor-anchored request hattina baglandi; zoom in/out artik son pointer konumu ya da viewport merkezi etrafinda ayni viewport matematigiyle calisiyor.
+- Tamamlandi: Unsaved-work kapatma akisi eklendi; tab/menu belge kapatma ve native app close istekleri save/discard/cancel modalinden geciyor, save dialog iptali kapatmayi artik otomatik tamamlamiyor.
+- Tamamlandi: Save akisi dokuman dirty-state'ini gercekten temizleyecek sekilde sertlestirildi; kaydedilen revision kimligi izleniyor ve close warnings bu marker'a gore ilerliyor.
+- Tamamlandi: Final product fix pass icin `docs/final-product-fix-pass/` altinda uygulama backlog'u olusturuldu ve roadmap dosyalari gercek implementasyon durumuna gore isaretlendi.
+- Tamamlandi: Viewport math tek clamp/anchor hattina toplandi; zoom range 12800%'e cikarildi ve `Alt + wheel` yatay pan olarak eklendi.
+- Tamamlandi: Canvas move retarget davranisi kaldirildi; drag artik aktif layer'i koruyor ve move semantics'i UI'da aktif-layer movement olarak netlestirildi.
+- Tamamlandi: 1px Pencil workflow tamamlandi; toolbar/options, engine paint preset'i ve compositor pixel-perfect stroke render'i ayni akisa baglandi.
+- Tamamlandi: Lasso polygon commit'i sadeleÅŸtirildi; Magic Wand tolerance UI/state tarafindan kontrol edilir hale geldi ve selection contour akisi korundu.
+- Tamamlandi: Gradient preview/commit reverse + selection clip davranisi ile derinlestirildi; active raster layer icin flood-fill tabanli Remove Background ozelligi menu ve properties paneline baglandi.
+- Tamamlandi: Validation sirasinda `renderer` gradient tipi `clipBounds` ile hizalandi; bu duzeltme ile `npm install`, `npm run build`, `npm run lint`, `npm run tauri:check`, `npm exec tauri info` ve `npm run tauri:build` tekrar yesil oldu.
+- Dogrulandi: NSIS paket cikisi yeniden uretildi -> `src-tauri/target/release/bundle/nsis/Lumina_0.1.0_x64-setup.exe`.

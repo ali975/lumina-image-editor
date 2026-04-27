@@ -1,0 +1,62 @@
+[
+  {
+    "id": "normal-alpha",
+    "mode": "normal",
+    "backdrop": { "r": 32, "g": 64, "b": 128, "a": 255 },
+    "source": { "r": 240, "g": 180, "b": 80, "a": 160 },
+    "opacity": 100,
+    "expected": {
+      "id": "normal-alpha",
+      "canvasOperation": "source-over",
+      "result": { "r": 163, "g": 137, "b": 98, "a": 255 }
+    }
+  },
+  {
+    "id": "multiply-midtones",
+    "mode": "multiply",
+    "backdrop": { "r": 180, "g": 120, "b": 90, "a": 255 },
+    "source": { "r": 120, "g": 210, "b": 180, "a": 200 },
+    "opacity": 82,
+    "expected": {
+      "id": "multiply-midtones",
+      "canvasOperation": "multiply",
+      "result": { "r": 119, "g": 106, "b": 73, "a": 255 }
+    }
+  },
+  {
+    "id": "screen-alpha-edge",
+    "mode": "screen",
+    "backdrop": { "r": 24, "g": 48, "b": 90, "a": 180 },
+    "source": { "r": 210, "g": 120, "b": 60, "a": 140 },
+    "opacity": 76,
+    "expected": {
+      "id": "screen-alpha-edge",
+      "canvasOperation": "screen",
+      "result": { "r": 119, "g": 93, "b": 99, "a": 211 }
+    }
+  },
+  {
+    "id": "overlay-contrast",
+    "mode": "overlay",
+    "backdrop": { "r": 96, "g": 140, "b": 190, "a": 255 },
+    "source": { "r": 220, "g": 160, "b": 110, "a": 180 },
+    "opacity": 90,
+    "expected": {
+      "id": "overlay-contrast",
+      "canvasOperation": "overlay",
+      "result": { "r": 140, "g": 159, "b": 184, "a": 255 }
+    }
+  },
+  {
+    "id": "soft-light-layer",
+    "mode": "soft-light",
+    "backdrop": { "r": 70, "g": 90, "b": 120, "a": 255 },
+    "source": { "r": 180, "g": 200, "b": 230, "a": 190 },
+    "opacity": 88,
+    "expected": {
+      "id": "soft-light-layer",
+      "canvasOperation": "soft-light",
+      "result": { "r": 87, "g": 113, "b": 149, "a": 255 }
+    }
+  }
+]
